@@ -52,6 +52,7 @@ class Client:
             return self.records[k]
 
     def _call(self, system, prompt, check, tries=2):
+        spent = dict(seconds=0.0, tokens_in=0, tokens_out=0, cost_usd=0.0, unmeasured=0)
         for attempt in range(1, tries + 1):
             start = time.time()
             with tempfile.TemporaryDirectory() as cwd:
@@ -59,15 +60,20 @@ class Client:
                     ["claude", "-p", "--model", MODEL, "--effort", self.effort, "--tools", "",
                      "--system-prompt", system, "--output-format", "json"],
                     input=prompt, capture_output=True, text=True, timeout=180, cwd=cwd)
-            try:
+            spent["seconds"] = round(spent["seconds"] + time.time() - start, 1)
+            try:  # 失败的尝试同样花了钱，先记用量再检查回答
                 raw = json.loads(p.stdout)
-                output = parse(raw["result"])
+                u = raw["usage"]
+                spent["tokens_in"] += u["input_tokens"] + u["cache_creation_input_tokens"] + u["cache_read_input_tokens"]
+                spent["tokens_out"] += u["output_tokens"]
+                spent["cost_usd"] = round(spent["cost_usd"] + raw["total_cost_usd"], 5)
+            except (ValueError, KeyError, TypeError):
+                spent["unmeasured"] += 1
+            try:
+                output = parse(json.loads(p.stdout)["result"])
                 check(output)
             except (ValueError, KeyError, TypeError) as e:
                 error = f"{e!r} {p.stderr[-200:]} {p.stdout[-300:]}"
                 continue
-            u = raw["usage"]
-            return dict(output=output, attempts=attempt, seconds=round(time.time() - start, 1),
-                        tokens_in=u["input_tokens"] + u["cache_creation_input_tokens"] + u["cache_read_input_tokens"],
-                        tokens_out=u["output_tokens"], cost_usd=round(raw["total_cost_usd"], 5))
+            return dict(output=output, attempts=attempt, **spent)
         raise RuntimeError(f"连续 {tries} 次没有得到合格回答：{error}")

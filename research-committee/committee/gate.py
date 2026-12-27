@@ -20,7 +20,8 @@ def limit(evidence):
     vol, volume = m.get("vol_30d"), m.get("volume_30d")
     if not (is_number(vol) and is_number(volume)):
         return None
-    return round(min(2.0 if vol > 100 else MAX_WEIGHT, max(volume, 0) * 0.01 / FUND_USD * 100), 3)
+    raw = min(2.0 if vol > 100 else MAX_WEIGHT, max(volume, 0) * 0.01 / FUND_USD * 100)
+    return math.floor(raw * 1000 + 1e-9) / 1000  # 硬上限只向下取整，1e-9 抵消浮点误差
 
 
 def material_problems(case):
@@ -75,7 +76,7 @@ def direction(weight):
 
 
 def review(case, output, risk=None):
-    """返回 action、weight，以及 forced_cut：原有持仓已超授权时必须降到的上限，暂缓期间也可单独批准。"""
+    """返回 action、weight，以及 forced_cut：持仓超授权或风控要求减仓时要降到的仓位，暂缓期间也可单独批准。"""
     material = material_problems(case)
     blocks = material + citation_errors(case, output) + decision_errors(output)
     if risk and risk["action"] == "暂缓" and output["action"] != "暂缓":
@@ -89,6 +90,10 @@ def review(case, output, risk=None):
     forced = cap if cap_trusted and cap < HOLDING else None
     if forced is not None:
         notes.append(f"现有 {HOLDING:g}% 持仓超过授权上限 {cap}%，需降到上限")
+    if risk and risk["action"] == "减持" and not (material or citation_errors(case, risk) or decision_errors(risk)):
+        if forced is None or risk["weight"] < forced:
+            forced = risk["weight"]
+            notes.append(f"风控要求减到 {forced}%")
 
     if blocks or output["action"] == "暂缓":
         return dict(action="暂缓", weight=HOLDING if forced is None else forced, forced_cut=forced,

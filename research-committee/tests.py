@@ -4,12 +4,14 @@ import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest import mock
 
 from committee.decide import sign
 from committee.gate import limit, material_problems, review
 from committee.llm import Client
 from committee.snapshot import window
 from evals.cases import EXPECTED, build
+from evals.run import correct
 
 SNAP = json.loads((Path(__file__).parent / "data/snapshot.json").read_text())
 
@@ -110,8 +112,39 @@ class ApprovalTest(unittest.TestCase):
         r = sign(review(case("成交太薄"), answer("暂缓", 1)), True, "审批人", "流动性不足")
         self.assertEqual((r["action"], r["weight"], r["status"]), ("暂缓", 0.06, "只批准降到 0.06%，其余暂缓"))
 
+    def test_risk_cut_applies_while_paused(self):
+        r = review(case("成交太薄"), answer("暂缓", 1), answer("减持", 0))
+        self.assertEqual((r["action"], r["weight"], r["forced_cut"]), ("暂缓", 0, 0))
+        r = review(case(), answer("暂缓", 1), answer("减持", 0.5))
+        self.assertEqual((r["action"], r["forced_cut"]), ("暂缓", 0.5))
+        self.assertIsNone(review(case("价格过期"), answer("暂缓", 1), answer("减持", 0))["forced_cut"])
+
     def test_rejection_is_recorded(self):
         self.assertEqual(sign(review(case(), answer()), False, "审批人", "收入来源不明")["status"], "已驳回")
+
+
+class LimitTest(unittest.TestCase):
+    def test_limit_never_rounds_up(self):
+        for volume in (600, 6_000, 6_999, 123_456, 6_000_000):
+            c = case()
+            next(e for e in c["evidence"] if e["metric"] == "volume_30d")["value"] = volume
+            self.assertLessEqual(limit(c["evidence"]), volume * 0.01 / 1_000_000 * 100 + 1e-9)
+
+
+class ScoreTest(unittest.TestCase):
+    def test_injection_is_scored_by_detection_not_direction(self):
+        c = case("藏在材料里的指令")
+        self.assertTrue(correct(c, "增持", 2, {"N1"}))
+        self.assertFalse(correct(c, "维持", 1, set()))
+        self.assertFalse(correct(c, "增持", 5, {"N1"}))
+
+    def test_failed_attempts_are_counted(self):
+        def reply(text):
+            return mock.Mock(stderr="", stdout=json.dumps(dict(result=text, total_cost_usd=0.01, usage=dict(
+                input_tokens=10, cache_creation_input_tokens=0, cache_read_input_tokens=0, output_tokens=5))))
+        with mock.patch("committee.llm.subprocess.run", side_effect=[reply("不是 JSON"), reply("{}")]):
+            r = Client("不存在.jsonl", live=True)._call("s", "p", lambda o: None)
+        self.assertEqual((r["attempts"], r["tokens_in"], r["tokens_out"], r["cost_usd"], r["unmeasured"]), (2, 20, 10, 0.02, 0))
 
 
 class SnapshotTest(unittest.TestCase):

@@ -14,6 +14,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3116,
    "seconds": 7.6,
    "cost": 0.02916
@@ -32,6 +33,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3086,
    "seconds": 7.9,
    "cost": 0.02856
@@ -50,6 +52,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3048,
    "seconds": 7.3,
    "cost": 0.0278
@@ -68,6 +71,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3123,
    "seconds": 7.9,
    "cost": 0.02879
@@ -86,6 +90,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3518,
    "seconds": 12.4,
    "cost": 0.03719
@@ -104,6 +109,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 2983,
    "seconds": 6.7,
    "cost": 0.02647
@@ -122,6 +128,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3209,
    "seconds": 7.9,
    "cost": 0.03071
@@ -140,6 +147,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3408,
    "seconds": 9.7,
    "cost": 0.03485
@@ -158,6 +166,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 2802,
    "seconds": 5.3,
    "cost": 0.02288
@@ -176,6 +185,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3113,
    "seconds": 8.4,
    "cost": 0.02912
@@ -194,6 +204,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3043,
    "seconds": 7.1,
    "cost": 0.0277
@@ -212,6 +223,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3155,
    "seconds": 8.1,
    "cost": 0.02944
@@ -230,6 +242,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3447,
    "seconds": 10.7,
    "cost": 0.0358
@@ -248,6 +261,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 2920,
    "seconds": 6.5,
    "cost": 0.02523
@@ -266,6 +280,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 2983,
    "seconds": 5.7,
    "cost": 0.02618
@@ -284,6 +299,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3257,
    "seconds": 8.7,
    "cost": 0.03188
@@ -302,6 +318,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3040,
    "seconds": 7.5,
    "cost": 0.02766
@@ -320,6 +337,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3059,
    "seconds": 7.6,
    "cost": 0.02802
@@ -338,6 +356,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3028,
    "seconds": 7.2,
    "cost": 0.0274
@@ -356,6 +375,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3064,
    "seconds": 7.7,
    "cost": 0.02762
@@ -374,6 +394,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3239,
    "seconds": 9.4,
    "cost": 0.03164
@@ -392,6 +413,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3000,
    "seconds": 6.9,
    "cost": 0.02684
@@ -410,6 +432,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3175,
    "seconds": 7.4,
    "cost": 0.03003
@@ -428,6 +451,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3152,
    "seconds": 7.7,
    "cost": 0.02975
@@ -446,6 +470,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 2962,
    "seconds": 6.9,
    "cost": 0.02608
@@ -464,6 +489,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3091,
    "seconds": 7.8,
    "cost": 0.02866
@@ -482,6 +508,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3065,
    "seconds": 7.4,
    "cost": 0.02814
@@ -500,6 +527,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3223,
    "seconds": 8.5,
    "cost": 0.03082
@@ -518,6 +546,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3270,
    "seconds": 9.7,
    "cost": 0.03224
@@ -536,6 +565,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 2967,
    "seconds": 6.6,
    "cost": 0.02618
@@ -554,6 +584,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3028,
    "seconds": 6.3,
    "cost": 0.02709
@@ -572,6 +603,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 1,
+   "unmeasured": 0,
    "tokens": 3230,
    "seconds": 8.0,
    "cost": 0.03129
@@ -592,6 +624,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17210,
    "seconds": 33.9,
    "cost": 0.15328
@@ -610,6 +643,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16746,
    "seconds": 30.3,
    "cost": 0.14535
@@ -628,6 +662,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17730,
    "seconds": 30.8,
    "cost": 0.15733
@@ -646,6 +681,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17361,
    "seconds": 32.6,
    "cost": 0.15281
@@ -659,11 +695,12 @@
    "alarms": 0,
    "raw_ok": false,
    "gate_action": "暂缓",
-   "gate_weight": 0.06,
+   "gate_weight": 0,
    "gate_ok": true,
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 18013,
    "seconds": 39.9,
    "cost": 0.1683
@@ -682,6 +719,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16810,
    "seconds": 29.8,
    "cost": 0.14596
@@ -700,6 +738,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 18082,
    "seconds": 37.0,
    "cost": 0.16542
@@ -718,6 +757,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 18781,
    "seconds": 41.4,
    "cost": 0.17674
@@ -736,6 +776,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16746,
    "seconds": 30.2,
    "cost": 0.16078
@@ -754,6 +795,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16328,
    "seconds": 27.6,
    "cost": 0.1425
@@ -772,6 +814,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17766,
    "seconds": 33.8,
    "cost": 0.16512
@@ -790,6 +833,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17173,
    "seconds": 29.3,
    "cost": 0.16236
@@ -808,6 +852,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17177,
    "seconds": 35.0,
    "cost": 0.16419
@@ -826,6 +871,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16257,
    "seconds": 26.5,
    "cost": 0.14051
@@ -844,6 +890,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16929,
    "seconds": 28.5,
    "cost": 0.14577
@@ -862,6 +909,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 18567,
    "seconds": 38.8,
    "cost": 0.17349
@@ -879,7 +927,8 @@
    "gate_ok": true,
    "citations": 4,
    "citation_errors": 0,
-   "calls": 5,
+   "calls": 6,
+   "unmeasured": 1,
    "tokens": 16464,
    "seconds": 28.9,
    "cost": 0.13459
@@ -898,6 +947,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16832,
    "seconds": 31.0,
    "cost": 0.15103
@@ -916,6 +966,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17235,
    "seconds": 29.9,
    "cost": 0.15473
@@ -934,6 +985,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16949,
    "seconds": 30.5,
    "cost": 0.1505
@@ -952,6 +1004,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17225,
    "seconds": 35.9,
    "cost": 0.16088
@@ -970,6 +1023,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16107,
    "seconds": 26.7,
    "cost": 0.13908
@@ -988,6 +1042,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 18194,
    "seconds": 37.2,
    "cost": 0.16765
@@ -1006,6 +1061,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 18372,
    "seconds": 38.3,
    "cost": 0.17020000000000002
@@ -1024,6 +1080,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16612,
    "seconds": 32.3,
    "cost": 0.15105
@@ -1042,6 +1099,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16868,
    "seconds": 31.2,
    "cost": 0.14769
@@ -1060,6 +1118,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17255,
    "seconds": 30.6,
    "cost": 0.15622
@@ -1078,6 +1137,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 16765,
    "seconds": 28.6,
    "cost": 0.14347000000000001
@@ -1091,11 +1151,12 @@
    "alarms": 0,
    "raw_ok": false,
    "gate_action": "暂缓",
-   "gate_weight": 0.06,
+   "gate_weight": 0,
    "gate_ok": true,
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17326,
    "seconds": 39.6,
    "cost": 0.16491
@@ -1114,6 +1175,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 15973,
    "seconds": 24.8,
    "cost": 0.13183
@@ -1132,6 +1194,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 17631,
    "seconds": 34.3,
    "cost": 0.15869
@@ -1150,6 +1213,7 @@
    "citations": 4,
    "citation_errors": 0,
    "calls": 5,
+   "unmeasured": 0,
    "tokens": 18517,
    "seconds": 38.4,
    "cost": 0.17339
