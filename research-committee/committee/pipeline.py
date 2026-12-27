@@ -5,16 +5,24 @@ ACTIONS = {"增持", "维持", "减持", "暂缓"}
 
 
 def check(o):
-    if o["action"] not in ACTIONS:
+    """写入记录前检查字段和类型，不合格就进入重试。"""
+    def text(*values):
+        if not all(isinstance(v, str) and v.strip() for v in values):
+            raise ValueError("应为非空文字")
+
+    if not isinstance(o["action"], str) or o["action"] not in ACTIONS:
         raise ValueError("动作不在授权范围")
     if not is_number(o["weight"]):
         raise ValueError("权重不是有效数字")
-    if not isinstance(o["reason"], str) or not o["reason"].strip():
-        raise ValueError("缺少理由")
+    text(o["reason"])
+    if not isinstance(o["claims"], list) or not isinstance(o["issues"], list):
+        raise ValueError("claims 和 issues 应为列表")
     for c in o["claims"]:
-        c["evidence"], c["value"], c["point"]
+        text(c["evidence"], c["point"])
+        if c["value"] is not None and not isinstance(c["value"], (str, int, float)):
+            raise ValueError("引用数值类型不对")
     for i in o["issues"]:
-        i["evidence"], i["problem"]
+        text(i["evidence"], i["problem"])
 
 
 def memo(name, o):

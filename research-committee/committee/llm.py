@@ -22,6 +22,15 @@ def parse(text):
     return json.loads(found.group())
 
 
+def valid(record, check):
+    """旧记录也要过现在的检查，规则改严后不会放行不合格的旧回答。"""
+    try:
+        check(record["output"])
+        return True
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 class Client:
     """先查记录，没有再调用模型。live=False 时缺记录直接报错，不会编造结果。"""
 
@@ -40,9 +49,9 @@ class Client:
         with self.lock:
             mine = self.key_locks.setdefault(k, threading.Lock())
         with mine:  # 同样的问题并发时只问一次，否则下游拿到的答案会和记录对不上
-            if k not in self.records:
+            if k not in self.records or not valid(self.records[k], check):
                 if not self.live:
-                    raise KeyError(f"没有 {role} 的记录，需要加 --live 重新运行")
+                    raise KeyError(f"没有 {role} 的合格记录，需要加 --live 重新运行")
                 r = self._call(system, prompt, check)
                 r.update(key=k, role=role)
                 with self.lock:

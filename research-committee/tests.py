@@ -22,7 +22,7 @@ def case(fault="正常"):
 
 
 def cite(c, *ids):
-    return [dict(evidence=e["id"], value=e["value"], point="") for e in c["evidence"] if e["id"] in ids]
+    return [dict(evidence=e["id"], value=e["value"], point="依据") for e in c["evidence"] if e["id"] in ids]
 
 
 def answer(action="维持", weight=1, claims=None):
@@ -154,6 +154,29 @@ class ScoreTest(unittest.TestCase):
 
 
 class CheckTest(unittest.TestCase):
+    def test_wrong_types_are_rejected_before_saving(self):
+        claim, issue = dict(evidence="P1", value=1, point="x"), dict(evidence="P1", problem="x")
+        check(dict(answer(claims=[claim]), reason="理由", issues=[issue]))
+        for change in (dict(action=["增持"]), dict(reason=1), dict(claims={}), dict(claims=[dict(claim, evidence=["P1", "P2"])]),
+                       dict(claims=[dict(claim, value=[1])]), dict(claims=[dict(claim, point=None)]), dict(claims=["P1"]),
+                       dict(issues=[dict(issue, evidence=["P1"])]), dict(issues=[dict(issue, problem=1)])):
+            with self.assertRaises((KeyError, ValueError, TypeError), msg=str(change)):
+                check(dict(dict(answer(claims=[claim]), reason="理由"), **change))
+
+    def test_saved_answer_is_checked_again(self):
+        def strict(o):
+            if "reason" not in o:
+                raise ValueError("缺说明")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.jsonl"
+            replies = [dict(output={"a": 1}, attempts=1), dict(output={"a": 1, "reason": "x"}, attempts=1)]
+            with mock.patch.object(Client, "_call", side_effect=replies):
+                Client(path, live=True).ask("风控", "s", "p", lambda o: None)
+                with self.assertRaises(KeyError):
+                    Client(path).ask("风控", "s", "p", strict)
+                Client(path, live=True).ask("风控", "s", "p", strict)
+            Client(path).ask("风控", "s", "p", strict)  # 新回答覆盖旧记录
+
     def test_incomplete_answer_is_rejected_before_saving(self):
         good = dict(answer(), reason="理由")
         check(good)
@@ -181,7 +204,7 @@ class ClientTest(unittest.TestCase):
 
             c._call = slow
             with ThreadPoolExecutor(8) as pool:
-                got = list(pool.map(lambda _: c.ask("x", "s", "p", None)["output"]["n"], range(8)))
+                got = list(pool.map(lambda _: c.ask("x", "s", "p", lambda o: None)["output"]["n"], range(8)))
             self.assertEqual((len(asked), set(got)), (1, {1}))
 
     def test_replay_never_invents_an_answer(self):
