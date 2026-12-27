@@ -830,7 +830,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <div class="card"><h4>多智能体编排与评测</h4><p style="font-size:13px;margin-bottom:0;">把复杂任务拆成可调度、可监控的节点，按成本、隐私和模型长项分工，检查不同输入下的回答质量。</p></div>
 <div class="card"><h4>数据工程与分析</h4><p style="font-size:13px;margin-bottom:0;">可重跑、带契约校验的 ETL 管道，多源数据的统计建模，以及业务场景里的增量采集与线索筛选。</p></div>
 <div class="card"><h4>行业解决方案与云认知</h4><p style="font-size:13px;margin-bottom:0;">理解高校校领导、信息中心、教师等不同角色的诉求，熟悉 IaaS、PaaS、MaaS 到应用层的云架构、算力选型与 AI 产业政策。</p></div>
-<div class="card"><h4>国际化视野与跨文化协作</h4><p style="font-size:13px;margin-bottom:0;">澳洲全英文全职工作经历，面向国际学生开展校招，持续跟踪海外 AI 前沿论文与技术栈。</p></div>
+<div class="card"><h4>国际化视野与跨文化协作</h4><p style="font-size:13px;margin-bottom:0;">有澳大利亚全职工作经历，日常用英文沟通；担任校园大使时，在国际学生求职展现场双语交流；持续跟踪海外 AI 前沿论文与技术栈。</p></div>
 </div>
 </div></section>
 <section id="cases"><div class="w">
@@ -853,7 +853,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <span class="co-n">02 · 工作流设计</span>
 <div class="mt8"><span class="t tn">多智能体编排</span></div>
 <h3>多智能体求职自动化系统</h3>
-<p>岗位匹配、履历重写与编译交付方案，附独立的面试题工作流评测。</p>
+<p>岗位匹配、履历改写到 PDF 交付，有可运行的代码和对照评测，另附面试题工作流评测。</p>
 </div>
 <div class="co-f"><span class="tt">n8n</span><span class="tt">Claude / Codex CLI</span><span class="tt">MySQL</span><span class="tt">回归评测</span></div>
 </a>
@@ -916,11 +916,11 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 </div>
 <div class="sub">
 <h3>案例概述</h3>
-<p>该项目分两阶段演进：V1 的目标是在 OpenClaw 上线后 1 个月内完成应用落地验证，因此将 Ollama、本地数据层、Qwen 3.5、MiniMax 与 LaTeX 编译链路串成一条可运行的求职工作流，验证“岗位匹配 → 履历重写 → 编译交付”能否形成完整闭环；到 2026 年 3 月，再基于实际运行瓶颈转向 V2，引入 Claude CLI、Codex CLI、n8n、RESTful API 与 Gemini Canvas，针对等待时间长、步骤难追踪重新设计编排方式。目前有对照数据的是面试题生成环节。项目中的核心判断，是将模型视为可替换能力单元，并根据不同时段的可用性、调用成本和任务特征做动态编排。</p>
+<p>该项目分两阶段演进：V1 的目标是在 OpenClaw 上线后 1 个月内完成应用落地验证，因此将 Ollama、本地数据层、Qwen 3.5、MiniMax 与 LaTeX 编译链路串成一条求职工作流，验证“岗位匹配 → 履历重写 → 编译交付”能否形成完整闭环；到 2026 年 3 月，再基于实际运行瓶颈转向 V2，引入 Claude CLI、Codex CLI、n8n、RESTful API 与 Gemini Canvas，针对等待时间长、步骤难追踪重新设计编排方式。面试题生成和重新实现的主流程都有对照数据。项目中的核心判断，是将模型视为可替换能力单元，并根据不同时段的可用性、调用成本和任务特征做动态编排。</p>
 </div><div class="sub">
 <h3>V1 方案与产品判断</h3>
 <div class="card">
-<p>V1 的目标是在 OpenClaw 上线后 1 个月内完成首版应用落地：把基础简历、目标 JD、版本管理、模型生成与 LaTeX 编译串成一条可运行工作流，验证“岗位匹配 → 履历重写 → 编译交付”能否在真实求职场景里稳定闭环。</p>
+<p>V1 的目标是在 OpenClaw 上线后 1 个月内完成首版应用落地：把基础简历、目标 JD、版本管理、模型生成与 LaTeX 编译串成一条工作流，验证“岗位匹配 → 履历重写 → 编译交付”能否在真实求职场景里稳定闭环。</p>
 <div class="ag" style="margin-top:16px;margin-bottom:0;">
 <h4>核心产品判断</h4>
 <p class="mb0">模型层被视为可替换的能力系统，而非单一答案来源。V1 即开始按阶段目标、调用成本、可用性和模型长项分配任务，让结构化抽取、中文改写、长文本润色和工具执行分别由更合适的模型或执行单元承担。</p>
@@ -938,7 +938,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <p style="font-size:13px;margin-bottom:0;">处理更强语言能力的生成：JD 关键词提取、内容重写、语言润色和输出策略控制。OpenClaw 负责把多模型协作链路显式组织起来，让不同模型分别承担解析、重写、评估与编译前检查任务；模型层本身保持可替换，会根据时间节点、效果、成本、可用性以及模型在中文改写和长文本生成上的专长，在免费模型和商用模型之间动态切换，MiniMax 是 V1 阶段使用过的商用模型之一。</p>
 </div>
 </div>
-</div><div class="sub"><h3>我的工作</h3><p>我负责需求定义、流程设计、模型分工和评测方法，代码由 AI 辅助编写。</p></div><div class="sub"><h3>从模型串联到工具编排</h3><p>岗位要求与经历先做结构化抽取，再做匹配、履历改写、格式检查和 PDF 编译。长文本改写与编译前检查串行执行时，后续步骤要等待整段生成结束。新版设计通过 Python、REST 接口和 n8n 组织节点，语言模型负责文本处理，命令行工具负责文件定位、版本检查和编译。版本与反馈记录分开保存。</p></div><div class="sub"><h3>面试准备分支：中断后怎样继续</h3><p>旧版只传摘要和问题地图。若摘要把搭建演示和负责部署合并成“参与演示”，出题时就无法还原分工。新流程保留阶段进度，恢复时重新读取原始材料、地图和示范。文件记录做到了哪一步，原始材料负责提供事实。</p></div><div class="sub"><h3>面试题生成工作流评测</h3><p>旧版传递摘要和问题清单，新版增加原文与示范。AI 助手用五组虚构材料生成两套回答，另一 AI 评分。偏题由 3 道变为 0 道，编造或错归由 3 条变为 2 条。单次小样本未见明显减少编造。<a href="interview-eval/index.html">查看逐组结果</a></p></div><div class="sub"><h3>评测设计与下一步</h3><p>每组两版回答随机标为甲乙，评分时先看编造和错归，再看可溯源事实比例，另记偏题。能找到依据的事实从 9/12 变为 22/24。版本同时改变了原文和示范，内容也可能暴露版本。下一步应拆开变量，增加重复次数，并单独核对角色分工和缺失经历。</p></div></div></section>
+</div><div class="sub"><h3>我的工作</h3><p>我负责需求定义、流程设计、模型分工和评测方法，代码由 AI 辅助编写。</p><p>早期版本只留有部分脚本。2026 年 12 月按同一流程重新实现，用 3 个虚构岗位从原文跑到 PDF，并与一次写完做了对照。<a href="job-workflow/index.html">查看实测结果与代码</a></p></div><div class="sub"><h3>从模型串联到工具编排</h3><p>岗位要求与经历先做结构化抽取，再做匹配、履历改写、格式检查和 PDF 编译。长文本改写与编译前检查串行执行时，后续步骤要等待整段生成结束。新版设计通过 Python、REST 接口和 n8n 组织节点，语言模型负责文本处理，命令行工具负责文件定位、版本检查和编译。版本与反馈记录分开保存。</p></div><div class="sub"><h3>面试准备分支：中断后怎样继续</h3><p>旧版只传摘要和问题地图。若摘要把搭建演示和负责部署合并成“参与演示”，出题时就无法还原分工。新流程保留阶段进度，恢复时重新读取原始材料、地图和示范。文件记录做到了哪一步，原始材料负责提供事实。</p></div><div class="sub"><h3>面试题生成工作流评测</h3><p>旧版传递摘要和问题清单，新版增加原文与示范。AI 助手用五组虚构材料生成两套回答，另一 AI 评分。偏题由 3 道变为 0 道，编造或错归由 3 条变为 2 条。单次小样本未见明显减少编造。<a href="interview-eval/index.html">查看逐组结果</a></p></div><div class="sub"><h3>评测设计与下一步</h3><p>每组两版回答随机标为甲乙，评分时先看编造和错归，再看可溯源事实比例，另记偏题。能找到依据的事实从 9/12 变为 22/24。版本同时改变了原文和示范，内容也可能暴露版本。下一步应拆开变量，增加重复次数，并单独核对角色分工和缺失经历。</p></div></div></section>
 <section id="patholens"><div class="w">
 <div class="ch">
 <p class="ch-t cg">代表项目 03 · 模型研究与可靠性工程</p>
@@ -1406,6 +1406,6 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 </div>
 </div>
 </div></section>
-<section id="appendix"><div class="w"><p class="sl">履历</p><h2>补充经历</h2><div class="g3 mt20"><div class="card"><h4>腾讯云</h4><p>教育行业解决方案架构实习生</p></div><div class="card"><h4>FreeVolt</h4><p>软件工程师实习生</p></div><div class="card"><h4>迪瑞医疗</h4><p>国际业务与数据分析</p></div></div><p><a href="https://github.com/gloriatan">返回 GitHub 主页 ↗</a></p></div></section>
+<section id="appendix"><div class="w"><p class="sl">履历</p><h2>补充经历</h2><div class="g3 mt20"><div class="card"><h4>腾讯云</h4><p>教育行业解决方案架构实习生</p></div><div class="card"><h4>BP · 澳大利亚</h4><p>区域运营支持与数据分析，全职</p></div><div class="card"><h4>FreeVolt</h4><p>软件工程师实习生</p></div><div class="card"><h4>迪瑞医疗</h4><p>国际业务与数据分析</p></div></div><p><a href="https://github.com/gloriatan">返回 GitHub 主页 ↗</a></p></div></section>
 </body>
 </html>
