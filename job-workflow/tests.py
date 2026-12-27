@@ -72,6 +72,14 @@ class FlowTest(unittest.TestCase):
         r = run(client, RESUME, JOB, self.dir.name)
         self.assertEqual((client.asked, r["pages"]), (1, 1))  # 前两步没有重跑
 
+    @unittest.skipUnless(shutil.which("xelatex"), "需要 xelatex")
+    def test_failed_rerun_does_not_leave_old_pdf(self):
+        pdf = Path(self.dir.name) / "resume.pdf"
+        run(FakeClient(REQS, MATCH, GOOD), RESUME, JOB, self.dir.name)
+        self.assertTrue(pdf.exists())
+        run(FakeClient(REQS, MATCH, WRONG, WRONG, WRONG), RESUME, JOB + "\n补充说明", self.dir.name)
+        self.assertFalse(pdf.exists())
+
     def test_changed_job_discards_old_progress(self):
         with self.assertRaises(RuntimeError):
             run(FakeClient(REQS, RuntimeError("断线")), RESUME, JOB, self.dir.name)
@@ -86,8 +94,11 @@ class RenderTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("xelatex"), "需要 xelatex")
     def test_two_page_resume_is_rejected(self):
-        with tempfile.TemporaryDirectory() as d, self.assertRaisesRegex(RuntimeError, "2 页"):
-            compile_pdf(fill(RESUME, "工程师", dict(GOOD, summary="很长的概述。" * 500)), d)
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(RuntimeError, "2 页"):
+                compile_pdf(fill(RESUME, "工程师", dict(GOOD, summary="很长的概述。" * 500)), d)
+            self.assertTrue((Path(d) / "resume.log").exists())
+            self.assertFalse((Path(d) / "resume.pdf").exists())
 
 
 class ReplayTest(unittest.TestCase):

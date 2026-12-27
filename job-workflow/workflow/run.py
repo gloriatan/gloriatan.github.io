@@ -15,6 +15,7 @@ MAX_REWRITES = 2
 def run(client, resume, job_text, folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
+    (folder / "resume.pdf").unlink(missing_ok=True)  # 这次没成功，就不能留着上次的 PDF
     state_file = folder / "state.json"
     code = b"".join(p.read_bytes() for p in sorted(Path(__file__).parent.glob("*.py")))
     stamp = hashlib.sha256(json.dumps([resume, job_text], ensure_ascii=False, sort_keys=True).encode() + code).hexdigest()[:16]

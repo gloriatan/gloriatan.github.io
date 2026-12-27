@@ -29,6 +29,7 @@ def match(client, resume, job):
         need(len(o["matches"]) == len(job["requirements"]), "每条要求都要有结果")
         for m in o["matches"]:
             need(m["level"] in LEVELS, "level 不合法")
+            need(isinstance(m["reason"], str), "缺说明")
             need(set(m["facts"]) <= ids, "引用了不存在的经历")
             need((m["level"] == "没有依据") == (not m["facts"]), "符合要有经历，没有依据就不能引用")
     return client.ask("强", "你负责核对岗位要求与候选人经历，宁可说没有依据，也不要替候选人圆。只输出 JSON。",

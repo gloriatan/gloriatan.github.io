@@ -41,8 +41,10 @@ def compile_pdf(source, folder):
     if p.returncode:
         raise RuntimeError("编译失败：" + " ".join(l for l in log.splitlines() if l.startswith("!"))[:300])
     if "Missing character" in log:
+        (folder / "resume.pdf").unlink()
         raise RuntimeError("字体缺字")
     pages = int(re.search(r"Output written on .*?\((\d+) page", log, re.S)[1])
     if pages > 1:
+        (folder / "resume.pdf").unlink()
         raise RuntimeError(f"简历有 {pages} 页，应为 1 页")
     return folder / "resume.pdf", pages
