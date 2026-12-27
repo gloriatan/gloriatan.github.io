@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolSong-Regular.otf}
+\usepackage{titlesec,enumitem}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\begin{document}
+{\LARGE\bfseries @@NAME@@}\hfill @@CONTACT@@\\[4pt]
+应聘：@@TITLE@@\hfill @@EDUCATION@@
+\section*{概述}
+@@SUMMARY@@
+\section*{技能}
+@@SKILLS@@
+\section*{经历}
+@@BODY@@
+\end{document}

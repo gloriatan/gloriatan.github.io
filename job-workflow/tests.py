@@ -1,0 +1,106 @@
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from evals.checker import BAD, RESUME, draft
+from workflow.llm import Client
+from workflow.render import compile_pdf, fill, tex
+from workflow.run import ROOT, run
+from workflow.steps import read_job, verify
+
+JOB = (ROOT / "data/jobs/fde.txt").read_text(encoding="utf-8")
+
+
+class FakeClient:
+    """按顺序给出准备好的回答，并记录被问了几次。"""
+    def __init__(self, *answers):
+        self.answers, self.asked, self.prompts = list(answers), 0, []
+
+    def ask(self, tier, system, prompt, check, rep=0):
+        self.asked += 1
+        self.prompts.append(prompt)
+        a = self.answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        check(a)
+        return a
+
+
+REQS = dict(title="工程师", requirements=[dict(quote=q) for q in ("熟练使用 Python", "做过检索增强问答", "有 Kubernetes")])
+MATCH = dict(matches=[dict(level="符合", facts=["A1"], reason=""), dict(level="符合", facts=["A1"], reason=""),
+                      dict(level="没有依据", facts=[], reason="")])
+GOOD = draft(["A1"], "用 Python 搭建内部资料问答助手后端。")
+WRONG = draft(["A1"], "用 Python 搭建后端，速度提升 40%。")
+
+
+class VerifyTest(unittest.TestCase):
+    def test_original_facts_pass(self):
+        for f in RESUME["facts"]:
+            self.assertEqual(verify(RESUME, draft([f["id"]], f["text"])), [])
+
+    def test_known_bad_sentences(self):
+        caught = [bool(verify(RESUME, draft(facts, text))) for _, facts, text in BAD]
+        self.assertEqual(caught, [True] * 10 + [False] * 3)  # 后三句是已知漏洞，修好后要同步更新说明
+
+    def test_unknown_skill_is_blocked(self):
+        self.assertTrue(verify(RESUME, dict(GOOD, skills=["Kubernetes"])))
+
+
+class FlowTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+
+    def test_job_requirement_must_be_quoted(self):
+        with self.assertRaises(ValueError):
+            read_job(FakeClient(dict(title="x", requirements=[dict(quote="编出来的要求")] * 3)), JOB)
+
+    def test_never_renders_when_check_keeps_failing(self):
+        client = FakeClient(REQS, MATCH, WRONG, WRONG, WRONG)
+        r = run(client, RESUME, JOB, self.dir.name)
+        self.assertIsNone(r["pdf"])
+        self.assertIn("40", client.prompts[-1])  # 重写时带着上次的问题
+        self.assertFalse((Path(self.dir.name) / "resume.pdf").exists())
+
+    @unittest.skipUnless(shutil.which("xelatex"), "需要 xelatex")
+    def test_resume_after_interruption(self):
+        with self.assertRaises(RuntimeError):
+            run(FakeClient(REQS, MATCH, RuntimeError("断线")), RESUME, JOB, self.dir.name)
+        client = FakeClient(GOOD)
+        r = run(client, RESUME, JOB, self.dir.name)
+        self.assertEqual((client.asked, r["pages"]), (1, 1))  # 前两步没有重跑
+
+    def test_changed_job_discards_old_progress(self):
+        with self.assertRaises(RuntimeError):
+            run(FakeClient(REQS, RuntimeError("断线")), RESUME, JOB, self.dir.name)
+        client = FakeClient(REQS, MATCH, WRONG, WRONG, WRONG)
+        run(client, RESUME, JOB + "\n补充说明", self.dir.name)
+        self.assertEqual(client.asked, 5)
+
+
+class RenderTest(unittest.TestCase):
+    def test_special_characters_are_escaped(self):
+        self.assertEqual(tex(r"50% & \input{x}"), r"50\% \& \textbackslash{}input\{x\}")
+
+    @unittest.skipUnless(shutil.which("xelatex"), "需要 xelatex")
+    def test_two_page_resume_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d, self.assertRaisesRegex(RuntimeError, "2 页"):
+            compile_pdf(fill(RESUME, "工程师", dict(GOOD, summary="很长的概述。" * 500)), d)
+
+
+class ReplayTest(unittest.TestCase):
+    def test_missing_record_never_invents_an_answer(self):
+        with self.assertRaises(KeyError):
+            Client("不存在.jsonl").ask("强", "s", "p", lambda o: None)
+
+    def test_saved_records_match_published_comparison(self):
+        rows = json.loads((ROOT / "data/compare.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), 36)
+        for r in rows:
+            self.assertEqual(verify(RESUME, r["draft"]), r["problems"])
+
+
+if __name__ == "__main__":
+    unittest.main()
