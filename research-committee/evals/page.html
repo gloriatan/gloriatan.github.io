@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多智能体投研委员会</title><style>
+:root{--bg:#F3EDE4;--white:#FFFCF7;--navy:#161B2C;--ink:#443D36;--soft:#6f6459;--line:#E7D7C4;--accent:#993b14;--tint:#FFF0E6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Avenir Next","Helvetica Neue","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,32px)}a{color:var(--accent);font-weight:600;text-underline-offset:4px}
+h1{font:600 clamp(30px,5vw,48px)/1.3 "Times New Roman","Songti SC","STSong",serif;color:var(--navy);margin:18px 0 10px}h2{font-size:21px;color:var(--navy);margin:44px 0 12px}h3{font-size:16px;color:var(--navy);margin:0}
+.lead{font-size:18px;max-width:760px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.pick{display:grid;gap:14px;margin:14px 0 18px}.pick div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pick span{width:64px;color:var(--soft);font-size:14px}
+button{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}button:focus-visible{outline:3px solid #E15A28;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.act{font-weight:700;color:var(--accent);white-space:nowrap}
+.card p{margin:8px 0 0;font-size:15px}.card ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}.card.gate{background:var(--tint);margin-top:14px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:600}td.n{font-variant-numeric:tabular-nums}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--navy)}.sign{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.soft{color:var(--soft);font-size:14px}
+@media(max-width:800px){.grid,.two{grid-template-columns:1fr}.pick span{width:100%}}
+</style></head><body><main>
+<a href="../index.html#more">← 返回作品集</a>
+<h1>多智能体投研委员会</h1>
+<p class="lead">三位风格不同的分析师各自判断，风控挑错和否决，主席汇总，代码门禁核对，最后由人批准。我在 4 份真实的 Web3 数据快照里植入问题，测试它们会不会停下来，也和单个模型做了对照。</p>
+<p class="soft">角色、流程和评测由我设计，代码由 AI 辅助编写。 <a href="https://github.com/gloriatan/gloriatan.github.io/tree/main/research-committee">查看代码与完整说明</a></p>
+
+<h2>选一个案例</h2>
+<div class="pick"><div id="assets"><span>标的</span></div><div id="faults"><span>植入问题</span></div></div>
+<div id="view" aria-live="polite"></div>
+
+<h2>评测结果</h2>
+<div class="card wrap"><table><thead><tr><th>32 个案例</th><th>单人</th><th>投委会</th></tr></thead><tbody>
+<tr><td>指出植入的问题</td><td>24/24</td><td>24/24</td></tr><tr><td>最终处理正确</td><td>30/32</td><td>29/32</td></tr><tr><td>加门禁后</td><td>32/32</td><td>32/32</td></tr><tr><td>正常案例里多报的问题</td><td>1 条</td><td>8 条</td></tr><tr><td>最终结论的引用数值错误</td><td>0/128</td><td>0/128</td></tr><tr><td>每例 tokens（按单独跑计）</td><td>3,119</td><td>17,250</td></tr></tbody></table></div>
+<p><strong>在这组案例里，投委会没有比单人更准，用量约为 5.5 倍。</strong>5 个处理错误都在“成交太薄”：模型选择暂缓，但按格式要求保留的 1% 仓位已超过流动性上限，门禁会要求先降到上限。</p>
+<p>差别出现在 AAVE 的正常案例。近一个月收入突然跳升，单人看到了疑点，仍加仓到 2%。投委会里两位分析师也想加仓，风控以来源不明否决，最后维持 1%。安全事故则相反：单人 4 例有 3 例直接清仓，投委会都选择暂缓。多角色更倾向于先不动，既能挡住冒进，也可能拖慢减仓。例子太少，还不能算结论。</p>
+<p class="soft">每例只跑一次，标的只有 4 个，题目偏容易。门禁对着其中 4 类问题写成，满分只说明规则生效。没有回测，不声称能赚钱。下一步会加大难度并重复运行，比较只增加一个风控角色是否足够。</p>
+<p class="soft">数据来自 Binance 公开行情与 DefiLlama，快照日期 2026-12-26。文字材料为自编示例。仅作工程与评测展示，不构成投资建议。</p>
+</main><script>
+const D=/*DATA*/null;let asset=D.assets[0],fault=D.faults[0];
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const fmt=(v,u)=>v==null?'无数据':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:4})+(u?' '+u:''):v;
+function person(p){const c=el('div','card'),t=el('div','top');t.append(el('h3','',p.role),el('span','act',p.action+(p.action==='暂缓'?'':' '+p.weight+'%')));c.append(t,el('p','',p.reason));
+ const list=(h,a,f)=>{if(!a.length)return;const d=el('details'),u=el('ul');d.append(el('summary','',h+' '+a.length));a.forEach(x=>u.append(el('li','',f(x))));d.append(u);c.append(d)};
+ list('材料问题',p.issues,x=>'['+x.evidence+'] '+x.problem);list('依据',p.claims,x=>'['+x.evidence+'] '+x.point);return c}
+function draw(){const k=D.cases[asset+'-'+fault],v=document.getElementById('view');v.textContent='';
+ const g=el('div','grid');k.people.slice(0,3).forEach(p=>g.append(person(p)));const w=el('div','two');k.people.slice(3).forEach(p=>w.append(person(p)));
+ const c=el('div','card gate'),t=el('div','top');t.append(el('h3','','门禁与人工审批'),el('span','act',k.gate.action+(k.gate.action!=='暂缓'?' '+k.gate.weight+'%':k.gate.forced_cut!=null?'，先降到 '+k.gate.forced_cut+'%':'')));c.append(t);
+ const m=[...new Set(k.gate.blocks.map(b=>b[0]+' '+b[1]))].concat(k.gate.notes);c.append(el('p','',m.length?m.join('；'):'未触发规则。'));
+ const paused=k.gate.action==='暂缓',cut=k.gate.forced_cut,s=el('div','sign'),r=el('span','soft','待人工审批');[[paused&&cut!=null?'批准降到 '+cut+'%':'批准',paused&&cut==null],['驳回',false]].forEach(([n,off])=>{const b=el('button','',n);b.type='button';b.disabled=off;b.onclick=()=>{r.textContent='已'+n+'（仅在此页演示，不会保存或下单）'};s.append(b)});s.append(r);if(paused&&cut==null)r.textContent='结论为暂缓，核实材料后才能批准';c.append(s);
+ const d=el('details'),x=el('div','two');x.style.gridTemplateColumns='1fr';d.append(el('summary','','对照：单个模型怎么判断'));x.append(person(k.solo));d.append(x);
+ const e=el('details'),q=el('div','card wrap'),b=el('table'),h=el('tr');['编号','指标','数值','日期','来源'].forEach(n=>h.append(el('th','',n)));b.append(h);k.evidence.forEach(z=>{const y=el('tr');y.append(el('td','',z[0]),el('td','',z[1]),el('td','n',fmt(z[2],z[3])),el('td','',z[4]),el('td','',z[5]));b.append(y)});q.append(b);e.append(el('summary','','模型看到的证据表'),q);
+ v.append(g,w,c,d,e)}
+function pick(id,items,get,set){const box=document.getElementById(id);items.forEach(n=>{const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',n===get());b.onclick=()=>{set(n);box.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));draw()};box.append(b)})}
+pick('assets',D.assets,()=>asset,v=>asset=v);pick('faults',D.faults,()=>fault,v=>fault=v);draw();
+</script></body></html>

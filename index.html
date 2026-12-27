@@ -803,8 +803,8 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <div class="hero-card-name">AI Agent · FDE · 模型评测</div>
 <div class="hero-card-role">AI 工程与解决方案 · 国际化 / 研究 / 交付</div>
 <div class="hero-card-list">
-<div class="hero-card-item"><span>方向聚焦</span><strong>AI 产品定义 / Workflow / 数据分析</strong></div>
-<div class="hero-card-item"><span>核心标签</span><strong>AI 产品定义 · 增长 · 分析</strong></div>
+<div class="hero-card-item"><span>方向聚焦</span><strong>Agent 应用开发 / 现场交付 / 模型评测</strong></div>
+<div class="hero-card-item"><span>核心标签</span><strong>AI Agent 落地 · FDE · 模型评测</strong></div>
 <div class="hero-card-item"><span>交付风格</span><strong>结构化、可评估、可落地</strong></div>
 </div>
 </div>
@@ -815,7 +815,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <h2>核心能力</h2>
 <div class="divider"></div>
 <p style="font-size:16px;color:var(--ink);line-height:1.75;max-width:760px;">
-    把 AI 从 Demo 做到能上线、能交接、能审计：前面有行业和客户理解定方向，中间有 Agent 工程和数据工程落地，背后有模型研究和评测撑住可靠性。
+    把 AI 从 Demo 做到能上线、能交接：前面有行业和客户理解定方向，中间有 Agent 工程和数据工程落地，背后有模型研究和评测撑住可靠性。
   </p>
 <div class="tags mt20">
 <span class="t tg">企业级 Agent 落地</span>
@@ -826,7 +826,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 </div>
 <div class="g3 mt24">
 <div class="card"><h4>企业级 Agent 全栈落地</h4><p style="font-size:13px;margin-bottom:0;">从业务知识建模、检索与工具调用调优，到身份接入和部署，独立做完前后端并完成交接。</p></div>
-<div class="card"><h4>模型微调与可靠性研究</h4><p style="font-size:13px;margin-bottom:0;">LoRA 参数高效微调、小模型 SFT、校准与选择性预测分析，用对照实验和故障注入回归回答"能不能上线"。</p></div>
+<div class="card"><h4>模型微调与可靠性研究</h4><p style="font-size:13px;margin-bottom:0;">LoRA 参数高效微调、小模型 SFT、校准与选择性预测分析，用对照实验和故障注入检查模型在什么条件下会失效。</p></div>
 <div class="card"><h4>多智能体编排与评测</h4><p style="font-size:13px;margin-bottom:0;">把复杂任务拆成可调度、可监控的节点，按成本、隐私和模型长项分工，检查不同输入下的回答质量。</p></div>
 <div class="card"><h4>数据工程与分析</h4><p style="font-size:13px;margin-bottom:0;">可重跑、带契约校验的 ETL 管道，多源数据的统计建模，以及业务场景里的增量采集与线索筛选。</p></div>
 <div class="card"><h4>行业解决方案与云认知</h4><p style="font-size:13px;margin-bottom:0;">理解高校校领导、信息中心、教师等不同角色的诉求，熟悉 IaaS、PaaS、MaaS 到应用层的云架构、算力选型与 AI 产业政策。</p></div>
@@ -916,7 +916,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 </div>
 <div class="sub">
 <h3>案例概述</h3>
-<p>该项目分两阶段演进：V1 的目标是在 OpenClaw 上线后 1 个月内完成应用落地验证，因此将 Ollama、本地数据层、Qwen 3.5、MiniMax 与 LaTeX 编译链路串成一条可运行的求职工作流，验证“岗位匹配 → 履历重写 → 编译交付”能否形成完整闭环；到 2026 年 3 月，再基于实际运行瓶颈转向 V2，引入 Claude CLI、Codex CLI、n8n、RESTful API 与 Gemini Canvas，把整套方案升级为更稳定的工程化自动化系统。项目中的核心判断，是将模型视为可替换能力单元，并根据不同时段的可用性、调用成本和任务特征做动态编排。</p>
+<p>该项目分两阶段演进：V1 的目标是在 OpenClaw 上线后 1 个月内完成应用落地验证，因此将 Ollama、本地数据层、Qwen 3.5、MiniMax 与 LaTeX 编译链路串成一条可运行的求职工作流，验证“岗位匹配 → 履历重写 → 编译交付”能否形成完整闭环；到 2026 年 3 月，再基于实际运行瓶颈转向 V2，引入 Claude CLI、Codex CLI、n8n、RESTful API 与 Gemini Canvas，针对等待时间长、步骤难追踪重新设计编排方式。目前有对照数据的是面试题生成环节。项目中的核心判断，是将模型视为可替换能力单元，并根据不同时段的可用性、调用成本和任务特征做动态编排。</p>
 </div><div class="sub">
 <h3>V1 方案与产品判断</h3>
 <div class="card">
@@ -938,7 +938,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <p style="font-size:13px;margin-bottom:0;">处理更强语言能力的生成：JD 关键词提取、内容重写、语言润色和输出策略控制。OpenClaw 负责把多模型协作链路显式组织起来，让不同模型分别承担解析、重写、评估与编译前检查任务；模型层本身保持可替换，会根据时间节点、效果、成本、可用性以及模型在中文改写和长文本生成上的专长，在免费模型和商用模型之间动态切换，MiniMax 是 V1 阶段使用过的商用模型之一。</p>
 </div>
 </div>
-</div><div class="sub"><h3>从模型串联到工具编排</h3><p>岗位要求与经历先做结构化抽取，再做匹配、履历改写、格式检查和 PDF 编译。长文本改写与编译前检查串行执行时，后续步骤要等待整段生成结束。新版设计通过 Python、REST 接口和 n8n 组织节点，语言模型负责文本处理，命令行工具负责文件定位、版本检查和编译。版本与反馈记录分开保存。</p></div><div class="sub"><h3>面试准备分支：中断后怎样继续</h3><p>旧版只传摘要和问题地图。若摘要把搭建演示和负责部署合并成“参与演示”，出题时就无法还原分工。新流程保留阶段进度，恢复时重新读取原始材料、地图和示范。文件记录做到了哪一步，原始材料负责提供事实。</p></div><div class="sub"><h3>面试题生成工作流评测</h3><p>旧版传递摘要和问题清单，新版增加原文与示范。AI 助手用五组虚构材料生成两套回答，另一 AI 评分。偏题由 3 道变为 0 道，编造或错归由 3 条变为 2 条。单次小样本未见明显减少编造。<a href="interview-eval/index.html">查看逐组结果</a></p></div><div class="sub"><h3>评测设计与下一步</h3><p>每组两版回答随机标为甲乙，评分时先看编造和错归，再看可溯源事实比例，另记偏题。能找到依据的事实从 9/12 变为 22/24。版本同时改变了原文和示范，内容也可能暴露版本。下一步应拆开变量，增加重复次数，并单独核对角色分工和缺失经历。</p></div></div></section>
+</div><div class="sub"><h3>我的工作</h3><p>我负责需求定义、流程设计、模型分工和评测方法，代码由 AI 辅助编写。</p></div><div class="sub"><h3>从模型串联到工具编排</h3><p>岗位要求与经历先做结构化抽取，再做匹配、履历改写、格式检查和 PDF 编译。长文本改写与编译前检查串行执行时，后续步骤要等待整段生成结束。新版设计通过 Python、REST 接口和 n8n 组织节点，语言模型负责文本处理，命令行工具负责文件定位、版本检查和编译。版本与反馈记录分开保存。</p></div><div class="sub"><h3>面试准备分支：中断后怎样继续</h3><p>旧版只传摘要和问题地图。若摘要把搭建演示和负责部署合并成“参与演示”，出题时就无法还原分工。新流程保留阶段进度，恢复时重新读取原始材料、地图和示范。文件记录做到了哪一步，原始材料负责提供事实。</p></div><div class="sub"><h3>面试题生成工作流评测</h3><p>旧版传递摘要和问题清单，新版增加原文与示范。AI 助手用五组虚构材料生成两套回答，另一 AI 评分。偏题由 3 道变为 0 道，编造或错归由 3 条变为 2 条。单次小样本未见明显减少编造。<a href="interview-eval/index.html">查看逐组结果</a></p></div><div class="sub"><h3>评测设计与下一步</h3><p>每组两版回答随机标为甲乙，评分时先看编造和错归，再看可溯源事实比例，另记偏题。能找到依据的事实从 9/12 变为 22/24。版本同时改变了原文和示范，内容也可能暴露版本。下一步应拆开变量，增加重复次数，并单独核对角色分工和缺失经历。</p></div></div></section>
 <section id="patholens"><div class="w">
 <div class="ch">
 <p class="ch-t cg">代表项目 03 · 模型研究与可靠性工程</p>
@@ -954,14 +954,14 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <h3>RQ2 · 置信度分流在分布偏移下还安全吗？</h3>
 <p>选择性预测：置信度高于阈值的 patch 自动放行，其余转人工。扫描阈值得到"放行比例 vs 放行部分错误率"曲线；再对 2,000 张测试图施加随机的通道增益、偏置和模糊，模拟换扫描仪或换染色批次。</p>
 <div class="fig"><svg aria-label="覆盖率与风险曲线" class="chart" role="img" viewbox="0 0 1000 300"><text class="ttl" x="60" y="20">干净测试集　准确率 96.1% · ECE 0.020</text><line stroke="#F0E6DA" x1="60" x2="476" y1="254.0" y2="254.0"></line><text class="ax" text-anchor="end" x="52" y="258.0">0%</text><line stroke="#F0E6DA" x1="60" x2="476" y1="199.0" y2="199.0"></line><text class="ax" text-anchor="end" x="52" y="203.0">1%</text><line stroke="#F0E6DA" x1="60" x2="476" y1="144.0" y2="144.0"></line><text class="ax" text-anchor="end" x="52" y="148.0">2%</text><line stroke="#F0E6DA" x1="60" x2="476" y1="89.0" y2="89.0"></line><text class="ax" text-anchor="end" x="52" y="93.0">4%</text><line stroke="#F0E6DA" x1="60" x2="476" y1="34.0" y2="34.0"></line><text class="ax" text-anchor="end" x="52" y="38.0">5%</text><text class="ax" text-anchor="middle" x="60.0" y="272">40%</text><text class="ax" text-anchor="middle" x="198.7" y="272">60%</text><text class="ax" text-anchor="middle" x="337.3" y="272">80%</text><text class="ax" text-anchor="middle" x="476.0" y="272">100%</text><text class="axl" text-anchor="middle" x="288.0" y="292">自动放行比例（覆盖率）</text><path d="M295.5,247.8 L363.3,236.8 L384.5,229.8 L401.5,220.6 L410.8,215.3 L418.1,210.0 L421.9,206.5 L426.1,201.6 L429.3,196.8 L431.9,194.2 L434.3,190.6 L436.4,187.6 L438.8,184.9 L440.4,180.5 L442.4,176.6 L444.5,173.5 L446.0,170.0 L446.6,169.5 L447.2,167.3 L448.5,162.9 L449.4,160.3 L450.1,158.5 L450.6,156.8 L451.7,155.4 L452.8,152.8 L453.9,150.2 L454.9,146.6 L455.9,143.6 L456.3,142.7 L456.9,141.4 L457.9,140.0 L459.1,135.6 L459.7,134.8 L460.6,132.6 L461.3,129.9 L461.8,128.2 L462.9,125.1 L463.9,122.4 L464.8,121.1 L465.3,119.4 L466.4,115.8 L467.0,114.1 L467.8,111.4 L468.3,110.1 L468.9,108.4 L469.4,107.5 L470.0,104.8 L470.6,101.8 L471.7,100.0 L472.4,97.4 L473.2,95.6 L473.6,93.4" fill="none" stroke="#161B2C" stroke-width="2.5"></path><circle cx="437.7" cy="170.8" fill="#fff" r="7" stroke="#161B2C" stroke-width="3"></circle><text class="lb hl" text-anchor="end" x="427.7" y="158.8">SOP 策略：放行 94.5%，其中错 1.9%</text><text class="ttl" x="560" y="20">模拟染色偏移　准确率 34.55% · ECE 0.495</text><line stroke="#F0E6DA" x1="560" x2="976" y1="254.0" y2="254.0"></line><text class="ax" text-anchor="end" x="552" y="258.0">0%</text><line stroke="#F0E6DA" x1="560" x2="976" y1="199.0" y2="199.0"></line><text class="ax" text-anchor="end" x="552" y="203.0">18%</text><line stroke="#F0E6DA" x1="560" x2="976" y1="144.0" y2="144.0"></line><text class="ax" text-anchor="end" x="552" y="148.0">35%</text><line stroke="#F0E6DA" x1="560" x2="976" y1="89.0" y2="89.0"></line><text class="ax" text-anchor="end" x="552" y="93.0">52%</text><line stroke="#F0E6DA" x1="560" x2="976" y1="34.0" y2="34.0"></line><text class="ax" text-anchor="end" x="552" y="38.0">70%</text><text class="ax" text-anchor="middle" x="560.0" y="272">40%</text><text class="ax" text-anchor="middle" x="698.7" y="272">60%</text><text class="ax" text-anchor="middle" x="837.3" y="272">80%</text><text class="ax" text-anchor="middle" x="976.0" y="272">100%</text><text class="axl" text-anchor="middle" x="788.0" y="292">自动放行比例（覆盖率）</text><path d="M577.0,88.9 L595.7,86.6 L611.0,85.1 L624.8,83.7 L638.7,82.6 L651.5,79.7 L661.9,77.9 L676.1,76.2 L684.5,75.3 L690.7,73.8 L700.7,72.4 L707.0,71.7 L714.3,70.7 L720.9,70.2 L731.3,68.7 L738.2,67.7 L745.1,67.2 L748.9,66.8 L757.3,65.7 L764.9,65.1 L770.4,64.4 L777.7,63.6 L782.2,63.2 L789.1,63.0 L799.2,61.8 L807.5,60.9 L813.8,60.7 L823.1,59.7 L830.1,60.1 L833.9,59.9 L839.8,59.6 L843.9,59.7 L849.1,59.4 L854.3,58.5 L860.6,57.7 L865.4,57.3 L871.0,56.4 L875.1,56.5 L881.7,55.9 L887.9,56.2 L891.1,55.7 L897.7,55.2 L902.9,54.8 L906.3,54.5 L912.6,53.9 L919.5,53.6 L926.4,53.0" fill="none" stroke="#E15A28" stroke-width="2.5"></path><circle cx="708.0" cy="66.2" fill="#fff" r="7" stroke="#E15A28" stroke-width="3"></circle><text class="lb hl" text-anchor="end" x="698.0" y="54.2">SOP 策略：放行 61.4%，其中错 59.7%</text></svg></div>
-<div class="rqv"><div><b>发现</b><p>分布内校准良好（ECE 0.020），放行 94.5% 时错误率 1.9%；换染色后模型依然自信（ECE 0.49），同一策略放行的图里 60% 是错的。</p></div><div><b>能迁移到</b><p>所有"机器先判、人工兜底"的流程：产线换批次或换相机、医院换扫描仪、风控与内容审核遇到新型样本、季节性业务数据漂移。</p></div><div><b>业务价值</b><p>曲线把"自动化率"和"风险"变成业务方能自己选的旋钮，而不是拍脑袋定阈值；同时证明上线后必须监控漂移，否则模型会在没人察觉时自信地出错。</p></div></div>
+<div class="rqv"><div><b>发现</b><p>原测试图像上，按策略放行 94.5%，其中 1.9% 判错。模拟换染色后模型依然自信，同一策略放行 61.4%，其中 59.7% 判错。</p></div><div><b>可借鉴的场景（未验证）</b><p>"机器先判、人工兜底"的流程：产线换批次或换相机、医院换扫描仪、风控与内容审核遇到新型样本、季节性业务数据漂移。</p></div><div><b>业务价值</b><p>曲线把"自动化率"和"风险"变成业务方能自己选的旋钮，而不是拍脑袋定阈值；在这组模拟偏移下，固定策略会放行大量错误，提示上线后需要监控漂移。</p></div></div>
 <div class="chips"><span class="chip">Harness 9 类场景 · 127/130 用例通过</span><span class="chip">低置信度 20 张：14 转人工 · 6 退回采集 · 0 自动放行</span><span class="chip">随机噪声拦截 17/20</span><span class="chip">检索宕机 → 降级人工</span><span class="chip">LLM 给错决定 → 护栏纠正</span></div>
-<p class="note" style="font-size:12.5px;margin-top:8px">图中纵轴为自动放行的图里预测错误的比例。</p></div><div class="sub"><h3>校准误差与选择性预测</h3><p>校准误差衡量模型说自己有多大把握与实际正确率之间的差距。按 15 个区间计算，原测试图像的误差为 0.0196，模拟染色偏移后为 0.4948。固定置信度阈值 0.90 时，原图覆盖率 94.29%，通过部分错误率 1.51%；偏移后覆盖率 54.70%，通过部分错误率 56.03%。图中另标的策略点采用独立的放行规则。模拟偏移不能替代外部验证。</p></div><div class="sub"><h3>异常注入：哪些情况仍会穿透保护？</h3><p>检索短暂失败后重试、持续故障时转人工、无效文本回退和错误决定纠正，各通过 10/10。20 张低置信样本均未自动放行。20 张均匀噪声仅拒绝 17 张，仍有 3 张未按预期拦截。回归测试检查系统行为，不等同于临床准确性。</p></div><div class="sub"><h3>报告生成：格式正确不代表引用正确</h3><p>分别用 200 条输入检查零样本、少样例和微调后的结构化报告。少样例的决策正确率为 91.5%，引用正确率仅 18.5%。微调后两项分别为 100% 和 99.5%。结论仅适用于本实验的固定格式和判定规则。</p></div></div></section>
+<p class="note" style="font-size:12.5px;margin-top:8px">图中纵轴为自动放行的图里预测错误的比例。</p></div><div class="sub"><h3>校准误差与选择性预测</h3><p>校准误差衡量模型说自己有多大把握与实际正确率之间的差距。按 15 个区间计算，原测试图像的误差为 0.0196，模拟染色偏移后为 0.4948。固定置信度阈值 0.90 时，原图覆盖率 94.29%，通过部分错误率 1.51%；偏移后覆盖率 54.70%，通过部分错误率 56.03%。图中标出的 SOP 策略是另一套放行规则，因此数字与固定阈值不同。模拟偏移不能替代外部验证。</p></div><div class="sub"><h3>异常注入：哪些情况仍会穿透保护？</h3><p>检索短暂失败后重试、持续故障时转人工、无效文本回退和错误决定纠正，各通过 10/10。20 张低置信样本均未自动放行。20 张均匀噪声仅拒绝 17 张，仍有 3 张未按预期拦截。回归测试检查系统行为，不等同于临床准确性。</p></div><div class="sub"><h3>报告生成：格式正确不代表引用正确</h3><p>分别用 200 条输入检查零样本、少样例和微调后的结构化报告。少样例的决策正确率为 91.5%，引用正确率仅 18.5%。微调后两项分别为 100% 和 99.5%。结论仅适用于本实验的固定格式和判定规则。</p></div></div></section>
 <section id="datahub"><div class="w">
 <div class="ch">
 <p class="ch-t cn">代表项目 04 · 业务数据工程 + 科研数据分析</p>
 <h2>数据工程与分析合集</h2>
-<p class="ch-l">数据链路的上下游我都做过：业务场景里的多源采集和增量更新，可重跑、可验证的 ETL 管道，多源数据的统计建模，以及消息驱动的后端服务。四个子项目的共同点是不信任数据本身，每一步都要能被验证。</p>
+<p class="ch-l">四个子项目覆盖数据链路的不同环节，其中两个是小组项目，分工见各自说明：业务场景里的多源采集和增量更新，可重跑、可验证的 ETL 管道，多源数据的统计建模，以及消息驱动的后端服务。共同点是不信任数据本身，每一步都要能被验证。</p>
 </div>
 <div class="dh-tabs" role="tablist">
 <button class="on" data-tab="opps" type="button">高校商机情报流水线<small>实习项目 · 业务数据工程</small></button>
@@ -970,14 +970,14 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <button data-tab="svc" type="button">消息驱动的商城后端<small>团队课程项目</small></button>
 </div>
 <div class="dh-pane" data-pane="opps"><p>高校商机情报流水线：多源采集、增量更新和线索筛选。将公告和附件里的证据与待确认事项分开，供人工复核。</p><p>同一主题可能出现在多份公告里，宣传稿又容易和采购信息混在一起。流水线增量采集公告和附件，提取可核对的事实，按主题去重并更新状态。无法确认的字段留空，候选进入人工核对清单。行动看板用于跟进，周报汇总变化。线索不等于成交。</p></div>
-<div class="dh-pane" data-pane="etl" hidden=""><p>官方数据只有位置和基础字段，缺插头类型、功率、价格等使用信息。 清洗 1,958 条记录，按 SA4 区域做空间匹配，再用两个外部数据源增补直流快充信息。 抓取 → 清洗 → 空间匹配 → 增补 → DuckDB 入库；数据源地址运行时发现，阶段之间用 schema 契约校验。</p></div>
+<div class="dh-pane" data-pane="etl" hidden=""><p>官方数据只有位置和基础字段，缺插头类型、功率、价格等使用信息。 清洗 1,958 条记录，按 SA4 区域做空间匹配，再用两个外部数据源增补直流快充信息。 抓取 → 清洗 → 空间匹配 → 增补 → DuckDB 入库；数据源地址运行时发现，阶段之间用 schema 契约校验。</p><p>这是小组成果。我主要协调模拟数据生成、端到端测试和结果核验，详见<a href="more/ev-charging/index.html">事件回放案例</a>。</p></div>
 <div class="dh-pane" data-pane="stat" hidden=""><p>近年预期寿命下降和药物过量、酒精相关疾病、经济困境有关。 药物过量死亡是否承担一部分关联，城乡差异是否放大这种关联。 按县代码整合健康排名、教育、失业和城乡分类数据；按理论给变量分配预测、控制、中介、调节角色。</p></div>
 <div class="dh-pane" data-pane="svc" hidden="">
 <div class="star">
 <div class="star-i"><div class="star-k">S</div><div class="star-t">实体商品网店</div><div class="star-d">下单要跨仓库锁库存、走银行扣款、交给物流，并在每个环节通知用户。</div></div>
 <div class="star-i"><div class="star-k">T</div><div class="star-t">分布式下的一致性</div><div class="star-d">服务之间有同步调用也有消息，任何一环失败都不能丢单、重复扣款或乱序。</div></div>
 <div class="star-i"><div class="star-k">A</div><div class="star-t">outbox / inbox + 契约测试</div><div class="star-d">我实现平台层的 outbox、inbox、关联 ID 和集成日志，以及 Bank 转账退款、DeliveryCo 配送阶段和死信重投接口。</div></div>
-<div class="star-i"><div class="star-k">R</div><div class="star-t">团队课程项目</div><div class="star-d">Java 17 + Spring Boot，REST 与 JMS 混合通信，订单消息顺序测试 2 项通过，不代表所有业务故障均已覆盖。</div></div>
+<div class="star-i"><div class="star-k">R</div><div class="star-t">团队课程项目</div><div class="star-d">两次故障联调中，支付结果未知时银行流水只有一笔；消息代理停 15 秒后，三条配送状态按序补达。仅验证指定场景，详见<a href="more/order-reliability/index.html">故障恢复案例</a>。</div></div>
 </div>
 <div class="as"><h4>迭代 · 几个并发和顺序问题</h4><p>outbox 一开始全局保序，一条消息卡住会拖住所有订单，改成按订单保序；inbox 改成只插入，靠唯一约束保证两个消费者不会同时处理同一条消息；非文本消息进死信后会堵住队列，改成可以重投；服务在接受请求前先写好种子数据，避免启动时的竞态。</p></div>
 </div>
@@ -1300,13 +1300,13 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <h3>项目结构与职责归属</h3>
 <div class="ag">
 <h4>职责归属说明</h4>
-<p class="mb0">该案例中的产品问题定义、模块边界拆解、信息架构设计、输出策略、权限逻辑与原型执行规格说明均由本人独立完成。AI 工具仅用于页面实现提效与表达润色，不构成核心产品判断来源。</p>
+<p class="mb0">该案例中的产品问题定义、模块边界拆解、信息架构设计、输出策略、权限逻辑与原型规格由我完成。页面由 AI 工具按规格实现，我负责验收和调整。生成与分享功能目前为界面演示。</p>
 </div>
 <ul class="cl mt16">
-<li>独立输出 410 行完整产品方案文档，覆盖对标分析、功能结构、输入边界、隐私约束与页面建议</li>
+<li>撰写完整产品方案，覆盖对标分析、功能结构、输入边界、隐私约束与页面建议</li>
 <li>独立定义 6 层系统能力架构：灵感收集箱 → 板块知识库 → AI Studio 双轨 → 图谱 Canvas → 行动层 → 灵感广场</li>
-<li>独立完成跨平台导入能力、分享权限体系与标签分类系统的产品定义</li>
-<li>独立完成可运行的单文件 HTML 原型开发与交互表达</li>
+<li>完成跨平台导入能力、分享权限体系与标签分类系统的产品定义</li>
+<li>编写原型规格，借助 AI 工具实现可操作的单文件网页原型</li>
 <li>独立撰写构建平台提示词规格说明书，明确生成边界与执行规则</li>
 </ul>
 </div>
@@ -1319,7 +1319,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 </div>
 <div class="sub">
 <h3>案例概述</h3>
-<p>动漫圣地巡礼是典型的"信息极度分散、需求高度个性化"的文旅场景。这个全栈项目将非标信息结构化为 940 行 JSON 数据库，建立 configurable recommendation system，通过三步用户旅程（选城市 → 选风格和动漫 → 生成行程）完成端到端交付，含预算模拟、日通券优化和 Chart.js 成本可视化。</p>
+<p>动漫圣地巡礼是典型的"信息极度分散、需求高度个性化"的文旅场景。这个全栈项目整理了 7 个城市、44 部作品、65 个地点的数据，用规则按城市、风格和作品筛选，通过三步用户旅程（选城市 → 选风格和动漫 → 生成行程）给出分日路线，含预算模拟、日通券优化和 Chart.js 成本可视化。</p>
 </div>
 <div class="sub">
 <h3>用户痛点</h3>
@@ -1337,7 +1337,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 </div>
 </div>
 <div class="flow mt16">
-<div class="fs"><div class="fn">模块 01</div><div class="ft">结构化数据</div><div class="fd">44 部动漫 × 65 个景点 × 7 城市</div></div>
+<div class="fs"><div class="fn">模块 01</div><div class="ft">结构化数据</div><div class="fd">44 部作品、65 个地点、7 座城市</div></div>
 <span class="fa">›</span>
 <div class="fs"><div class="fn">模块 02</div><div class="ft">风格过滤</div><div class="fd">经济: 仅免费<br/>均衡: 全部<br/>品质: 优先付费</div></div>
 <span class="fa">›</span>
@@ -1353,6 +1353,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <p class="sl">更多项目</p>
 <h2>更多项目</h2>
 <div class="sub"><h3>AI Agent 与自动化</h3><div class="g2 mt20">
+<div class="card"><h4><a href="research-committee/index.html">多智能体投研委员会</a></h4><p>三种投资风格各自判断，风控否决，代码门禁，人工批准。用 4 份真实快照做成 32 个测试案例，与单个模型对照。</p></div>
 <div class="card"><h4><a href="more/opportunities/index.html">高校商机的增量筛选</a></h4><p>采集公告、补读附件、去重，把材料不足的记录留给人工核对。</p></div>
 <div class="card"><h4><a href="more/routing/index.html">科研任务助手的路由评测</a></h4><p>用 18 个场景检查助手该沿用当前工具还是切换。</p></div>
 <div class="card"><h4><a href="more/event-review/index.html">赛事材料的提交前核验</a></h4><p>核对材料缺项、过程记录和敏感字段。</p></div>
