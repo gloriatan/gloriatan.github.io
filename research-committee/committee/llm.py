@@ -1,0 +1,69 @@
+"""模型调用。CLI 用本机已登录的 Claude Code；Replay 回放保存的记录，不联网也能复现结果。"""
+import hashlib
+import json
+import re
+import subprocess
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+MODEL = "claude-opus-5-6"
+
+
+def key(system, prompt, rep=0):
+    return hashlib.sha256(f"{MODEL}\0{system}\0{prompt}\0{rep}".encode()).hexdigest()[:16]
+
+
+def parse(text):
+    found = re.search(r"\{.*\}", text, re.S)
+    if not found:
+        raise ValueError("回答里没有 JSON")
+    return json.loads(found.group())
+
+
+class Client:
+    """先查记录，没有再调用模型。live=False 时缺记录直接报错，不会编造结果。"""
+
+    def __init__(self, path, live=False, effort="low"):
+        self.path, self.live, self.effort = Path(path), live, effort
+        self.lock = threading.Lock()
+        self.records = {}
+        if self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                r = json.loads(line)
+                self.records[r["key"]] = r
+
+    def ask(self, role, system, prompt, check, rep=0):
+        k = key(system, prompt, rep)
+        if k not in self.records:
+            if not self.live:
+                raise KeyError(f"没有 {role} 的记录，需要加 --live 重新运行")
+            r = self._call(system, prompt, check)
+            r.update(key=k, role=role)
+            with self.lock:
+                self.records[k] = r
+                with self.path.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+        return self.records[k]
+
+    def _call(self, system, prompt, check, tries=2):
+        for attempt in range(1, tries + 1):
+            start = time.time()
+            with tempfile.TemporaryDirectory() as cwd:
+                p = subprocess.run(
+                    ["claude", "-p", "--model", MODEL, "--effort", self.effort, "--tools", "",
+                     "--system-prompt", system, "--output-format", "json"],
+                    input=prompt, capture_output=True, text=True, timeout=180, cwd=cwd)
+            try:
+                raw = json.loads(p.stdout)
+                output = parse(raw["result"])
+                check(output)
+            except (ValueError, KeyError, TypeError) as e:
+                error = f"{e!r} {p.stderr[-200:]} {p.stdout[-300:]}"
+                continue
+            u = raw["usage"]
+            return dict(output=output, attempts=attempt, seconds=round(time.time() - start, 1),
+                        tokens_in=u["input_tokens"] + u["cache_creation_input_tokens"] + u["cache_read_input_tokens"],
+                        tokens_out=u["output_tokens"], cost_usd=round(raw["total_cost_usd"], 5))
+        raise RuntimeError(f"连续 {tries} 次没有得到合格回答：{error}")

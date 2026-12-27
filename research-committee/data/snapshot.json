@@ -1,0 +1,957 @@
+{
+ "as_of": "2026-12-26",
+ "assets": {
+  "AAVE": [
+   {
+    "id": "P1",
+    "metric": "price",
+    "name": "价格",
+    "value": 95.03,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P2",
+    "metric": "ret_30d",
+    "name": "30 日涨跌",
+    "value": 0.5,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P3",
+    "metric": "ret_90d",
+    "name": "90 日涨跌",
+    "value": -38.5,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P4",
+    "metric": "ret_365d",
+    "name": "365 日涨跌",
+    "value": -38.4,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R1",
+    "metric": "vol_30d",
+    "name": "30 日年化波动率",
+    "value": 91.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R2",
+    "metric": "drawdown_180d",
+    "name": "180 日最大回撤",
+    "value": -58.5,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R3",
+    "metric": "volume_30d",
+    "name": "30 日日均成交额",
+    "value": 8878826,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R4",
+    "metric": "corr_btc_90d",
+    "name": "90 日与 BTC 相关性",
+    "value": 0.68,
+    "unit": "",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F1",
+    "metric": "tvl",
+    "name": "锁仓量",
+    "value": 14406651142,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F2",
+    "metric": "tvl_90d_ago",
+    "name": "90 日前锁仓量",
+    "value": 19237508289,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F3",
+    "metric": "revenue_30d",
+    "name": "近 30 日协议收入",
+    "value": 21021408,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F4",
+    "metric": "revenue_prev_30d",
+    "name": "前一个 30 日协议收入",
+    "value": 7648475,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F5",
+    "metric": "mcap",
+    "name": "流通市值",
+    "value": 1479019246,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   }
+  ],
+  "UNI": [
+   {
+    "id": "P1",
+    "metric": "price",
+    "name": "价格",
+    "value": 4.547,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P2",
+    "metric": "ret_30d",
+    "name": "30 日涨跌",
+    "value": -2.4,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P3",
+    "metric": "ret_90d",
+    "name": "90 日涨跌",
+    "value": -53.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P4",
+    "metric": "ret_365d",
+    "name": "365 日涨跌",
+    "value": -22.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R1",
+    "metric": "vol_30d",
+    "name": "30 日年化波动率",
+    "value": 94.6,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R2",
+    "metric": "drawdown_180d",
+    "name": "180 日最大回撤",
+    "value": -63.6,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R3",
+    "metric": "volume_30d",
+    "name": "30 日日均成交额",
+    "value": 23020161,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R4",
+    "metric": "corr_btc_90d",
+    "name": "90 日与 BTC 相关性",
+    "value": 0.69,
+    "unit": "",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F1",
+    "metric": "tvl",
+    "name": "锁仓量",
+    "value": 2676564817,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F2",
+    "metric": "tvl_90d_ago",
+    "name": "90 日前锁仓量",
+    "value": 4002141359,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F3",
+    "metric": "revenue_30d",
+    "name": "近 30 日协议收入",
+    "value": 6042704,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F4",
+    "metric": "revenue_prev_30d",
+    "name": "前一个 30 日协议收入",
+    "value": 8171568,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F5",
+    "metric": "mcap",
+    "name": "流通市值",
+    "value": 2777719197,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   }
+  ],
+  "LDO": [
+   {
+    "id": "P1",
+    "metric": "price",
+    "name": "价格",
+    "value": 0.2177,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P2",
+    "metric": "ret_30d",
+    "name": "30 日涨跌",
+    "value": -7.3,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P3",
+    "metric": "ret_90d",
+    "name": "90 日涨跌",
+    "value": -56.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P4",
+    "metric": "ret_365d",
+    "name": "365 日涨跌",
+    "value": -61.3,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R1",
+    "metric": "vol_30d",
+    "name": "30 日年化波动率",
+    "value": 101.2,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R2",
+    "metric": "drawdown_180d",
+    "name": "180 日最大回撤",
+    "value": -63.3,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R3",
+    "metric": "volume_30d",
+    "name": "30 日日均成交额",
+    "value": 1426328,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R4",
+    "metric": "corr_btc_90d",
+    "name": "90 日与 BTC 相关性",
+    "value": 0.64,
+    "unit": "",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F1",
+    "metric": "tvl",
+    "name": "锁仓量",
+    "value": 15279441179,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F2",
+    "metric": "tvl_90d_ago",
+    "name": "90 日前锁仓量",
+    "value": 26472036515,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F3",
+    "metric": "revenue_30d",
+    "name": "近 30 日协议收入",
+    "value": 2336770,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F4",
+    "metric": "revenue_prev_30d",
+    "name": "前一个 30 日协议收入",
+    "value": 3058854,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F5",
+    "metric": "mcap",
+    "name": "流通市值",
+    "value": 179305943,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   }
+  ],
+  "CRV": [
+   {
+    "id": "P1",
+    "metric": "price",
+    "name": "价格",
+    "value": 0.1388,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P2",
+    "metric": "ret_30d",
+    "name": "30 日涨跌",
+    "value": -20.3,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P3",
+    "metric": "ret_90d",
+    "name": "90 日涨跌",
+    "value": -60.7,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P4",
+    "metric": "ret_365d",
+    "name": "365 日涨跌",
+    "value": -63.5,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R1",
+    "metric": "vol_30d",
+    "name": "30 日年化波动率",
+    "value": 98.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R2",
+    "metric": "drawdown_180d",
+    "name": "180 日最大回撤",
+    "value": -71.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R3",
+    "metric": "volume_30d",
+    "name": "30 日日均成交额",
+    "value": 1577575,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R4",
+    "metric": "corr_btc_90d",
+    "name": "90 日与 BTC 相关性",
+    "value": 0.65,
+    "unit": "",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F1",
+    "metric": "tvl",
+    "name": "锁仓量",
+    "value": 912918743,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F2",
+    "metric": "tvl_90d_ago",
+    "name": "90 日前锁仓量",
+    "value": 1410937318,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F3",
+    "metric": "revenue_30d",
+    "name": "近 30 日协议收入",
+    "value": 1358604,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F4",
+    "metric": "revenue_prev_30d",
+    "name": "前一个 30 日协议收入",
+    "value": 1919063,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F5",
+    "metric": "mcap",
+    "name": "流通市值",
+    "value": 221621719,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   }
+  ],
+  "PENDLE": [
+   {
+    "id": "P1",
+    "metric": "price",
+    "name": "价格",
+    "value": 0.954,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P2",
+    "metric": "ret_30d",
+    "name": "30 日涨跌",
+    "value": -21.1,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P3",
+    "metric": "ret_90d",
+    "name": "90 日涨跌",
+    "value": -63.8,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P4",
+    "metric": "ret_365d",
+    "name": "365 日涨跌",
+    "value": -47.9,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R1",
+    "metric": "vol_30d",
+    "name": "30 日年化波动率",
+    "value": 99.4,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R2",
+    "metric": "drawdown_180d",
+    "name": "180 日最大回撤",
+    "value": -69.9,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R3",
+    "metric": "volume_30d",
+    "name": "30 日日均成交额",
+    "value": 2077329,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R4",
+    "metric": "corr_btc_90d",
+    "name": "90 日与 BTC 相关性",
+    "value": 0.71,
+    "unit": "",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F1",
+    "metric": "tvl",
+    "name": "锁仓量",
+    "value": 466778679,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F2",
+    "metric": "tvl_90d_ago",
+    "name": "90 日前锁仓量",
+    "value": 1272211310,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F3",
+    "metric": "revenue_30d",
+    "name": "近 30 日协议收入",
+    "value": 449791,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F4",
+    "metric": "revenue_prev_30d",
+    "name": "前一个 30 日协议收入",
+    "value": 567754,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F5",
+    "metric": "mcap",
+    "name": "流通市值",
+    "value": 168896929,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   }
+  ],
+  "CAKE": [
+   {
+    "id": "P1",
+    "metric": "price",
+    "name": "价格",
+    "value": 1.518,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P2",
+    "metric": "ret_30d",
+    "name": "30 日涨跌",
+    "value": -2.9,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P3",
+    "metric": "ret_90d",
+    "name": "90 日涨跌",
+    "value": -46.4,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P4",
+    "metric": "ret_365d",
+    "name": "365 日涨跌",
+    "value": -16.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R1",
+    "metric": "vol_30d",
+    "name": "30 日年化波动率",
+    "value": 73.9,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R2",
+    "metric": "drawdown_180d",
+    "name": "180 日最大回撤",
+    "value": -56.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R3",
+    "metric": "volume_30d",
+    "name": "30 日日均成交额",
+    "value": 1759963,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R4",
+    "metric": "corr_btc_90d",
+    "name": "90 日与 BTC 相关性",
+    "value": 0.76,
+    "unit": "",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F1",
+    "metric": "tvl",
+    "name": "锁仓量",
+    "value": 1647780444,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F2",
+    "metric": "tvl_90d_ago",
+    "name": "90 日前锁仓量",
+    "value": 2318117552,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F3",
+    "metric": "revenue_30d",
+    "name": "近 30 日协议收入",
+    "value": 3571348,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F4",
+    "metric": "revenue_prev_30d",
+    "name": "前一个 30 日协议收入",
+    "value": 3911923,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F5",
+    "metric": "mcap",
+    "name": "流通市值",
+    "value": 531576990,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   }
+  ],
+  "COMP": [
+   {
+    "id": "P1",
+    "metric": "price",
+    "name": "价格",
+    "value": 9.99,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P2",
+    "metric": "ret_30d",
+    "name": "30 日涨跌",
+    "value": -44.5,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P3",
+    "metric": "ret_90d",
+    "name": "90 日涨跌",
+    "value": -59.2,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P4",
+    "metric": "ret_365d",
+    "name": "365 日涨跌",
+    "value": -61.9,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R1",
+    "metric": "vol_30d",
+    "name": "30 日年化波动率",
+    "value": 126.9,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R2",
+    "metric": "drawdown_180d",
+    "name": "180 日最大回撤",
+    "value": -63.7,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R3",
+    "metric": "volume_30d",
+    "name": "30 日日均成交额",
+    "value": 1409911,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R4",
+    "metric": "corr_btc_90d",
+    "name": "90 日与 BTC 相关性",
+    "value": 0.53,
+    "unit": "",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F1",
+    "metric": "tvl",
+    "name": "锁仓量",
+    "value": 1054999475,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F2",
+    "metric": "tvl_90d_ago",
+    "name": "90 日前锁仓量",
+    "value": 1628200953,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F3",
+    "metric": "revenue_30d",
+    "name": "近 30 日协议收入",
+    "value": 66988,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F4",
+    "metric": "revenue_prev_30d",
+    "name": "前一个 30 日协议收入",
+    "value": 375295,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F5",
+    "metric": "mcap",
+    "name": "流通市值",
+    "value": 99762301,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   }
+  ],
+  "JUP": [
+   {
+    "id": "P1",
+    "metric": "price",
+    "name": "价格",
+    "value": 0.1973,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P2",
+    "metric": "ret_30d",
+    "name": "30 日涨跌",
+    "value": -16.7,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P3",
+    "metric": "ret_90d",
+    "name": "90 日涨跌",
+    "value": -47.0,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "P4",
+    "metric": "ret_365d",
+    "name": "365 日涨跌",
+    "value": -1.6,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R1",
+    "metric": "vol_30d",
+    "name": "30 日年化波动率",
+    "value": 102.3,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R2",
+    "metric": "drawdown_180d",
+    "name": "180 日最大回撤",
+    "value": -51.7,
+    "unit": "%",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R3",
+    "metric": "volume_30d",
+    "name": "30 日日均成交额",
+    "value": 1806634,
+    "unit": "USD",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "R4",
+    "metric": "corr_btc_90d",
+    "name": "90 日与 BTC 相关性",
+    "value": 0.57,
+    "unit": "",
+    "source": "Binance",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F1",
+    "metric": "tvl",
+    "name": "锁仓量",
+    "value": 1440066556,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F2",
+    "metric": "tvl_90d_ago",
+    "name": "90 日前锁仓量",
+    "value": 2000727331,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F3",
+    "metric": "revenue_30d",
+    "name": "近 30 日协议收入",
+    "value": 6189464,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F4",
+    "metric": "revenue_prev_30d",
+    "name": "前一个 30 日协议收入",
+    "value": 7209144,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   },
+   {
+    "id": "F5",
+    "metric": "mcap",
+    "name": "流通市值",
+    "value": 672544374,
+    "unit": "USD",
+    "source": "DefiLlama",
+    "as_of": "2026-12-26"
+   }
+  ]
+ }
+}
