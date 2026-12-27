@@ -977,7 +977,7 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <div class="star-i"><div class="star-k">S</div><div class="star-t">实体商品网店</div><div class="star-d">下单要跨仓库锁库存、走银行扣款、交给物流，并在每个环节通知用户。</div></div>
 <div class="star-i"><div class="star-k">T</div><div class="star-t">分布式下的一致性</div><div class="star-d">服务之间有同步调用也有消息，任何一环失败都不能丢单、重复扣款或乱序。</div></div>
 <div class="star-i"><div class="star-k">A</div><div class="star-t">outbox / inbox + 契约测试</div><div class="star-d">我实现平台层的 outbox、inbox、关联 ID 和集成日志，以及 Bank 转账退款、DeliveryCo 配送阶段和死信重投接口。</div></div>
-<div class="star-i"><div class="star-k">R</div><div class="star-t">团队课程项目</div><div class="star-d">Java 17 + Spring Boot，REST 与 JMS 混合通信，历史测试报告中，订单消息顺序测试 2 项通过。本次未复跑，不代表所有业务故障均已覆盖。</div></div>
+<div class="star-i"><div class="star-k">R</div><div class="star-t">团队课程项目</div><div class="star-d">Java 17 + Spring Boot，REST 与 JMS 混合通信，订单消息顺序测试 2 项通过，不代表所有业务故障均已覆盖。</div></div>
 </div>
 <div class="as"><h4>迭代 · 几个并发和顺序问题</h4><p>outbox 一开始全局保序，一条消息卡住会拖住所有订单，改成按订单保序；inbox 改成只插入，靠唯一约束保证两个消费者不会同时处理同一条消息；非文本消息进死信后会堵住队列，改成可以重投；服务在接受请求前先写好种子数据，避免启动时的竞态。</p></div>
 </div>
@@ -1352,11 +1352,27 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <section id="more"><div class="w">
 <p class="sl">更多项目</p>
 <h2>更多项目</h2>
-<div class="g3 mt20">
+<div class="sub"><h3>AI Agent 与自动化</h3><div class="g2 mt20">
+<div class="card"><h4><a href="more/opportunities/index.html">高校商机的增量筛选</a></h4><p>采集公告、补读附件、去重，把材料不足的记录留给人工核对。</p></div>
+<div class="card"><h4><a href="more/routing/index.html">科研任务助手的路由评测</a></h4><p>用 18 个场景检查助手该沿用当前工具还是切换。</p></div>
+<div class="card"><h4><a href="more/event-review/index.html">赛事材料的提交前核验</a></h4><p>核对材料缺项、过程记录和敏感字段。</p></div>
 <div class="card"><h4>Hand2Robot Lab</h4><p>摄像头识别手势，遥操作数字机械臂完成抓取。</p></div>
+</div></div>
+<div class="sub"><h3>模型研究与评测</h3><div class="g3 mt20">
+<div class="card"><h4><a href="more/factor-eval/index.html">多智能体因子挖掘的评测设计</a></h4><p>用三组对照区分反复试错和模型接触过历史信息。设计方案，尚未实施。</p></div>
+<div class="card"><h4><a href="more/county-health/index.html">美国各县的过早死亡率差异</a></h4><p>嵌套线性回归，检验贫困与乡村人口占比的交互。</p></div>
 <div class="card"><h4>赛事上线前的数据与代码审查</h4><p>围绕脑电模型赛事，核对数据接入、训练和提交评测过程。</p></div>
+</div></div>
+<div class="sub"><h3>软件与数据工程</h3><div class="g2 mt20">
+<div class="card"><h4><a href="more/ev-charging/index.html">充电设施数据集成与事件回放</a></h4><p>小组项目。逐条核对 38,514 条事件，查清最后 21 条为何缺失。</p></div>
+<div class="card"><h4><a href="more/order-reliability/index.html">分布式商城的故障恢复</a></h4><p>小组项目。支付结果未知时不重复扣款，消息中断后恢复配送进度。</p></div>
+<div class="card"><h4><a href="more/island/index.html">一屿 · Swift 活动排序原型</a></h4><p>按季节和心情排序活动，附代码与测试。</p></div>
 <div class="card"><h4>能源时序数据管道</h4><p>参与时序数据处理管线设计，使用 Python 和 SQL 清洗、聚合多源数据。</p></div>
-</div>
+</div></div>
+<div class="sub"><h3>产品设计与行业研究</h3><div class="g2 mt20">
+<div class="card"><h4><a href="more/hardware/index.html">澳洲 AI 硬件市场调研</a></h4><p>从 20 个方向筛到 5 个，并用渠道证据推翻最初的市场空白判断。</p></div>
+<div class="card"><h4><a href="more/supply-chain/index.html">跨境供应链研究的文献核对</a></h4><p>核对已有研究，把问题收窄到企业匹配和披露时点。</p></div>
+</div></div>
 </div></section>
 <section id="stack"><div class="w">
 <p class="sl">技术栈</p>

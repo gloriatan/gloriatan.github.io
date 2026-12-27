@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一屿 · Swift 活动排序原型</title><style>
+:root {
+  --bg: #F3EDE4;
+  --bg2: #F8F3EC;
+  --white: #FFFCF7;
+  --navy: #161B2C;
+  --navy2: #2B3146;
+  --ink: #1E1B18;
+  --ink2: #443D36;
+  --ink3: #7B7063;
+  --ink4: #A89782;
+  --green: #E15A28;
+  --green-bg: #FFF0E6;
+  --sand: #FF722E;
+  --sand-bg: #FFF1E6;
+  --sand-lt: #FFF8F1;
+  --border: #E7D7C4;
+  --border2: #EFE3D5;
+  --r: 10px;
+  --r2: 22px;
+  --r3: 32px;
+  --s1: 0 2px 6px rgba(22,27,44,.04);
+  --s2: 0 8px 24px rgba(22,27,44,.05), 0 22px 60px rgba(234,106,41,.08);
+  --s3: 0 14px 42px rgba(22,27,44,.08), 0 30px 90px rgba(234,106,41,.12);
+  --si: inset 0 1px 0 rgba(255,255,255,.6);
+  --mw: 1280px;
+  --f: "Avenir Next", "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --fd: "Bodoni 72", "Didot", "Iowan Old Style", "Times New Roman", "Songti SC", "STSong", serif;
+  --fm: "SF Mono", "Fira Code", "Menlo", monospace;
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+body{background:var(--bg);color:var(--ink2);font:17px/1.85 var(--f);margin:auto;padding:6vw;max-width:760px}a,small{color:#993b14;font-weight:600}h1,h2{color:var(--navy);line-height:1.35}h1{font:600 clamp(32px,5vw,52px)/1.3 var(--fd)}h2{font-size:21px;margin:0}article{padding:clamp(20px,4vw,34px);background:var(--white);border:1px solid var(--border);border-radius:var(--r2);margin:18px 0}p{margin:10px 0 0}header{font-size:20px;margin-bottom:36px}article a{display:block;padding-top:12px;text-underline-offset:5px}</style><main><a href="../index.html">← 项目案例</a>　<small>软件与数据工程</small><h1>一屿 · Swift 活动排序原型</h1><header>同一份活动清单，同一个虚构档案。10 月选“焦虑”，“听雨声冥想”排第一。改选“平静”，“整理桌面”排到了前面。</header><article><h2>我负责的部分</h2><p>我为这个个人项目设计了活动标签和排序规则，并用 Swift 实现评分引擎。它逐项计算 10 项活动的分数，档案匹配占 30%，季节占 20%，心情占 50%。</p></article><article><h2>第一名为什么只领先 1 分</h2><p>在 10 月的“焦虑”样例里，“听雨声冥想”和“温水泡脚”的档案分同为 80，心情分同为 100。秋季加分分别为 10 和 5，乘以 20% 的权重，最终得分是 76 和 75。</p></article><article><h2>换个月份再跑一次</h2><p>保留“焦虑”选项，把月份改为 7 月。按原型规则，此时季节分要变号。“温水泡脚”的季节分由负 5 变为正 5，“听雨声冥想”由正 10 变为负 10，前两位对调。</p></article><article><h2>怎样复现</h2><p>在项目目录运行 sh test.sh。命令行测试会对照四组输入检查分数和排序。示例使用固定月份和虚构档案，无需输入生日。</p></article><article><h2>原型边界</h2><p>原型界面直接读取活动库，尚未接入排序引擎。五行与激素名称仅用作规则标签，测试只验证计算结果，未验证情绪改善效果。</p></article></main></html>

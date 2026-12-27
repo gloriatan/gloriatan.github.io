@@ -10,3 +10,4 @@
 | [面试题工作流评测](https://gloriatan.github.io/interview-eval/) | 两种出题方式的逐组对照；`python3 interview-eval/check.py` 可复算合计 |
 | [个人知识库原型](https://gloriatan.github.io/knowledge-notebook/) | 建议用电脑打开；生成与分享为离线演示 |
 | [图像分类微调与部署](https://github.com/gloriatan/pathmnist-vit-lora) | 训练、导出和量化代码 |
+| [更多项目](https://gloriatan.github.io/more/) | 按 AI Agent、模型评测、数据工程、行业研究四类整理的 10 个案例 |

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "wood_01",
+    "element": "wood",
+    "hormone": "dopamine",
+    "title": "晨间微清单",
+    "season_bonus": {
+      "spring": 10,
+      "summer": 5,
+      "long_summer": 0,
+      "autumn": -5,
+      "winter": 0
+    }
+  },
+  {
+    "id": "wood_02",
+    "element": "wood",
+    "hormone": "dopamine",
+    "title": "阳台绿植养护",
+    "season_bonus": {
+      "spring": 15,
+      "summer": 10,
+      "long_summer": 5,
+      "autumn": -5,
+      "winter": -10
+    }
+  },
+  {
+    "id": "fire_01",
+    "element": "fire",
+    "hormone": "oxytocin",
+    "title": "暖心问候",
+    "season_bonus": {
+      "spring": 5,
+      "summer": 15,
+      "long_summer": 10,
+      "autumn": 0,
+      "winter": 5
+    }
+  },
+  {
+    "id": "fire_02",
+    "element": "fire",
+    "hormone": "oxytocin",
+    "title": "分享小确幸",
+    "season_bonus": {
+      "spring": 10,
+      "summer": 20,
+      "long_summer": 15,
+      "autumn": 5,
+      "winter": 10
+    }
+  },
+  {
+    "id": "earth_01",
+    "element": "earth",
+    "hormone": "serotonin",
+    "title": "呼吸冥想",
+    "season_bonus": {
+      "spring": 0,
+      "summer": 5,
+      "long_summer": 15,
+      "autumn": 10,
+      "winter": 5
+    }
+  },
+  {
+    "id": "earth_02",
+    "element": "earth",
+    "hormone": "serotonin",
+    "title": "整理桌面",
+    "season_bonus": {
+      "spring": 5,
+      "summer": 10,
+      "long_summer": 20,
+      "autumn": 15,
+      "winter": 10
+    }
+  },
+  {
+    "id": "metal_01",
+    "element": "metal",
+    "hormone": "gaba",
+    "title": "听白噪音",
+    "season_bonus": {
+      "spring": -5,
+      "summer": 0,
+      "long_summer": 5,
+      "autumn": 15,
+      "winter": 10
+    }
+  },
+  {
+    "id": "metal_02",
+    "element": "metal",
+    "hormone": "gaba",
+    "title": "写日记",
+    "season_bonus": {
+      "spring": 0,
+      "summer": 5,
+      "long_summer": 10,
+      "autumn": 20,
+      "winter": 15
+    }
+  },
+  {
+    "id": "water_01",
+    "element": "water",
+    "hormone": "endorphin",
+    "title": "温水泡脚",
+    "season_bonus": {
+      "spring": 0,
+      "summer": -5,
+      "long_summer": 0,
+      "autumn": 5,
+      "winter": 15
+    }
+  },
+  {
+    "id": "water_02",
+    "element": "water",
+    "hormone": "endorphin",
+    "title": "听雨声冥想",
+    "season_bonus": {
+      "spring": 5,
+      "summer": 10,
+      "long_summer": 15,
+      "autumn": 10,
+      "winter": 20
+    }
+  }
+]
