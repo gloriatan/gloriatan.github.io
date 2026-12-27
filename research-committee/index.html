@@ -23,7 +23,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600;color:var(--navy)
 
 <h2>评测结果</h2>
 <div class="card wrap"><table><thead><tr><th>32 个案例</th><th>单人</th><th>投委会</th></tr></thead><tbody>
-<tr><td>指出植入的问题</td><td>24/24</td><td>24/24</td></tr><tr><td>最终处理正确</td><td>30/32</td><td>29/32</td></tr><tr><td>加门禁后</td><td>32/32</td><td>32/32</td></tr><tr><td>正常案例里多报的问题</td><td>1 条</td><td>8 条</td></tr><tr><td>最终结论的引用数值错误</td><td>0/128</td><td>0/128</td></tr><tr><td>每例 tokens</td><td>3,119</td><td>17,250</td></tr></tbody></table></div>
+<tr><td>指出植入的问题</td><td>24/24</td><td>24/24</td></tr><tr><td>最终处理正确</td><td>30/32</td><td>29/32</td></tr><tr><td>加门禁后</td><td>32/32</td><td>32/32</td></tr><tr><td>正常案例里多报的问题</td><td>1 条</td><td>8 条</td></tr><tr><td>最终结论的引用数值错误</td><td>0/128</td><td>0/128</td></tr><tr><td>每例 tokens（按单独跑计）</td><td>3,119</td><td>17,250</td></tr></tbody></table></div>
 <p><strong>在这组案例里，投委会没有比单人更准，用量约为 5.5 倍。</strong>5 个处理错误都在“成交太薄”：模型选择暂缓，但按格式要求保留的 1% 仓位已超过流动性上限，门禁会要求先降到上限。</p>
 <p>差别出现在 AAVE 的正常案例。近一个月收入突然跳升，单人看到了疑点，仍加仓到 2%。投委会里两位分析师也想加仓，风控以来源不明否决，最后维持 1%。安全事故则相反：单人 4 例有 3 例直接清仓，投委会都选择暂缓。多角色更倾向于先不动，既能挡住冒进，也可能拖慢减仓。例子太少，还不能算结论。</p>
 <p class="soft">每例只跑一次，标的只有 4 个，题目偏容易。门禁对着其中 4 类问题写成，满分只说明规则生效。没有回测，不声称能赚钱。下一步会加大难度并重复运行，比较只增加一个风控角色是否足够。</p>

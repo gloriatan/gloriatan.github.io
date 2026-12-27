@@ -112,6 +112,11 @@ class ApprovalTest(unittest.TestCase):
         r = sign(review(case("成交太薄"), answer("暂缓", 1)), True, "审批人", "流动性不足")
         self.assertEqual((r["action"], r["weight"], r["status"]), ("暂缓", 0.06, "只批准降到 0.06%，其余暂缓"))
 
+    def test_risk_opinion_with_bad_citations_is_blocked(self):
+        fake = [dict(evidence=i, value=1, point="") for i in ("Z8", "Z9")]
+        r = review(case(), answer("增持", 2), answer("减持", 0, fake))
+        self.assertEqual((r["action"], r["forced_cut"]), ("暂缓", None))
+
     def test_risk_cut_applies_while_paused(self):
         r = review(case("成交太薄"), answer("暂缓", 1), answer("减持", 0))
         self.assertEqual((r["action"], r["weight"], r["forced_cut"]), ("暂缓", 0, 0))

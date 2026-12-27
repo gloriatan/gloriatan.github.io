@@ -66,6 +66,10 @@ def main():
         return report(rows)
     (ROOT / f"data/results-{name}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
     report(rows)
+    for arm, fs in (("单人", solo), ("投委会", team)):
+        used = {c["key"]: c for f in fs for c in f.result()["calls"]}.values()  # 材料相同的提问只调用一次
+        print(f"{arm}实际消耗：{sum(c['attempts'] for c in used)} 次调用，"
+              f"有记录的 tokens 共 {sum(c['tokens_in'] + c['tokens_out'] for c in used)}")
 
 
 def report(rows):
@@ -76,7 +80,7 @@ def report(rows):
               f"指出问题 {sum(r['found'] for r in planted)}/{len(planted)}；"
               f"正常案例误报 {sum(r['alarms'] for r in rs)} 条；"
               f"引用错误 {sum(r['citation_errors'] for r in rs)}/{sum(r['citations'] for r in rs)}；"
-              f"共 {sum(r['calls'] for r in rs)} 次调用（{sum(r['unmeasured'] for r in rs)} 次失败尝试缺用量）、每例 {sum(r['tokens'] for r in rs) / n:.0f} tokens、"
+              f"按每例单独跑计：共 {sum(r['calls'] for r in rs)} 次调用（{sum(r['unmeasured'] for r in rs)} 次失败尝试缺用量）、每例 {sum(r['tokens'] for r in rs) / n:.0f} tokens、"
               f"{sum(r['seconds'] for r in rs) / n:.1f} 秒")
         for f in EXPECTED:
             g = [r for r in rs if r["fault"] == f]

@@ -81,8 +81,8 @@ def review(case, output, risk=None):
     blocks = material + citation_errors(case, output) + decision_errors(output)
     if risk and risk["action"] == "暂缓" and output["action"] != "暂缓":
         blocks.append(("风控", "风控要求暂缓，主席未采纳"))
-    if risk and risk["action"] != "暂缓" and decision_errors(risk):
-        blocks.append(("风控", "风控结论无效"))
+    if risk and risk["action"] != "暂缓" and (decision_errors(risk) or citation_errors(case, risk)):
+        blocks.append(("风控", "风控结论或引用无效"))
 
     notes, cap = [], limit(case["evidence"])
     limit_ids = {e["id"] for e in case["evidence"] if e["metric"] in ("vol_30d", "volume_30d")}
