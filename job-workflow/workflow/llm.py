@@ -18,6 +18,15 @@ def parse(text):
     return json.loads(found.group())
 
 
+def valid(record, check):
+    """旧记录也要过现在的检查，规则改严后不会放行不合格的旧回答。"""
+    try:
+        check(record["output"])
+        return True
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 class Client:
     def __init__(self, path, live=False):
         self.path, self.live = Path(path), live
@@ -32,9 +41,9 @@ class Client:
         model = MODELS[tier]
         k = hashlib.sha256(f"{model}\0{system}\0{prompt}\0{rep}".encode()).hexdigest()[:16]
         r = self.records.get(k)
-        if r is None:
+        if r is None or not valid(r, check):
             if not self.live:
-                raise KeyError("没有这一步的记录，加 --live 才会调用模型")
+                raise KeyError("没有这一步的合格记录，加 --live 才会调用模型")
             r = dict(key=k, model=model, **self._call(model, system, prompt, check))
             with self.lock:
                 self.records[k] = r

@@ -3,12 +3,13 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from evals.checker import BAD, RESUME, draft
 from workflow.llm import Client
 from workflow.render import compile_pdf, fill, tex
 from workflow.run import ROOT, run
-from workflow.steps import read_job, verify
+from workflow.steps import check_shape, read_job, verify
 
 JOB = (ROOT / "data/jobs/fde.txt").read_text(encoding="utf-8")
 
@@ -46,6 +47,15 @@ class VerifyTest(unittest.TestCase):
 
     def test_unknown_skill_is_blocked(self):
         self.assertTrue(verify(RESUME, dict(GOOD, skills=["Kubernetes"])))
+
+
+class ShapeTest(unittest.TestCase):
+    def test_wrong_types_are_rejected(self):
+        check_shape(GOOD)
+        for change in (dict(summary=1), dict(skills="Python"), dict(skills=[["Python"]]), dict(gaps=[1]), dict(bullets=[]),
+                       dict(bullets=[dict(facts=[["A1"]], text="x")]), dict(bullets=[dict(facts=["A1"], text=None)])):
+            with self.assertRaises((KeyError, ValueError, TypeError), msg=str(change)):
+                check_shape(dict(GOOD, **change))
 
 
 class FlowTest(unittest.TestCase):
@@ -102,6 +112,20 @@ class RenderTest(unittest.TestCase):
 
 
 class ReplayTest(unittest.TestCase):
+    def test_saved_answer_is_checked_again(self):
+        def strict(o):
+            if "reason" not in o:
+                raise ValueError("缺说明")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "r.jsonl"
+            replies = [dict(output={"a": 1}, attempts=1), dict(output={"a": 1, "reason": "x"}, attempts=1)]
+            with mock.patch.object(Client, "_call", side_effect=replies):
+                Client(path, live=True).ask("强", "s", "p", lambda o: None)
+                with self.assertRaises(KeyError):
+                    Client(path).ask("强", "s", "p", strict)
+                Client(path, live=True).ask("强", "s", "p", strict)
+            Client(path).ask("强", "s", "p", strict)  # 新回答覆盖旧记录
+
     def test_missing_record_never_invents_an_answer(self):
         with self.assertRaises(KeyError):
             Client("不存在.jsonl").ask("强", "s", "p", lambda o: None)

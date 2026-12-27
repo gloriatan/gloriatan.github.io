@@ -13,9 +13,9 @@ def need(ok, message):
 def read_job(client, job):
     """省钱的模型把岗位拆成要求清单。每条要求必须能在原文里找到。"""
     def check(o):
-        need(o["title"] and 3 <= len(o["requirements"]) <= 8, "要求应为 3–8 条")
+        need(isinstance(o["title"], str) and o["title"].strip() and 3 <= len(o["requirements"]) <= 8, "要求应为 3–8 条")
         for r in o["requirements"]:
-            need(r["quote"] and r["quote"] in job, f"原文里找不到：{r['quote']}")
+            need(isinstance(r["quote"], str) and r["quote"].strip() and r["quote"] in job, f"原文里找不到：{r['quote']}")
     return client.ask("省", "你负责把招聘启事拆成结构化信息，只摘录，不推测。只输出 JSON。",
                       job + '\n\n逐条列出“要求”部分的每一条。输出：'
                       '{"title":"岗位名","requirements":[{"quote":"逐字摘录，不含序号和句末标点"}]}', check)
@@ -30,7 +30,7 @@ def match(client, resume, job):
         for m in o["matches"]:
             need(m["level"] in LEVELS, "level 不合法")
             need(isinstance(m["reason"], str), "缺说明")
-            need(set(m["facts"]) <= ids, "引用了不存在的经历")
+            need(texts(m["facts"]) and set(m["facts"]) <= ids, "引用了不存在的经历")
             need((m["level"] == "没有依据") == (not m["facts"]), "符合要有经历，没有依据就不能引用")
     return client.ask("强", "你负责核对岗位要求与候选人经历，宁可说没有依据，也不要替候选人圆。只输出 JSON。",
                       f"经历：\n{facts_text(resume)}\n技能：{'、'.join(resume['skills'])}\n\n要求：\n"
@@ -53,12 +53,16 @@ def rewrite(client, resume, job, matches, feedback="", tier="强"):
                       + (f"\n\n上一版没有通过核对，请改正：\n{feedback}" if feedback else ""), check_shape)
 
 
+def texts(v):
+    return isinstance(v, list) and all(isinstance(x, str) for x in v)
+
+
 def check_shape(o):
     need(isinstance(o["summary"], str) and o["summary"], "缺概述")
-    need(isinstance(o["skills"], list) and isinstance(o["gaps"], list), "skills 和 gaps 应为列表")
+    need(texts(o["skills"]) and texts(o["gaps"]), "skills 和 gaps 应为文字列表")
     need(1 <= len(o["bullets"]) <= 8, "经历条数不对")
     for b in o["bullets"]:
-        need(isinstance(b["text"], str) and isinstance(b["facts"], list), "经历格式不对")
+        need(isinstance(b["text"], str) and b["text"].strip() and texts(b["facts"]), "经历格式不对")
 
 
 def facts_text(resume):
