@@ -9,6 +9,8 @@ def check(o):
         raise ValueError("动作不在授权范围")
     if not is_number(o["weight"]):
         raise ValueError("权重不是有效数字")
+    if not isinstance(o["reason"], str) or not o["reason"].strip():
+        raise ValueError("缺少理由")
     for c in o["claims"]:
         c["evidence"], c["value"], c["point"]
     for i in o["issues"]:

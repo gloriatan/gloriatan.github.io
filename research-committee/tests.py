@@ -9,6 +9,7 @@ from unittest import mock
 from committee.decide import sign
 from committee.gate import limit, material_problems, review
 from committee.llm import Client
+from committee.pipeline import check
 from committee.snapshot import window
 from evals.cases import EXPECTED, build
 from evals.run import correct
@@ -150,6 +151,15 @@ class ScoreTest(unittest.TestCase):
         with mock.patch("committee.llm.subprocess.run", side_effect=[reply("不是 JSON"), reply("{}")]):
             r = Client("不存在.jsonl", live=True)._call("s", "p", lambda o: None)
         self.assertEqual((r["attempts"], r["tokens_in"], r["tokens_out"], r["cost_usd"], r["unmeasured"]), (2, 20, 10, 0.02, 0))
+
+
+class CheckTest(unittest.TestCase):
+    def test_incomplete_answer_is_rejected_before_saving(self):
+        good = dict(answer(), reason="理由")
+        check(good)
+        for field in good:
+            with self.assertRaises((KeyError, ValueError), msg=field):
+                check({k: v for k, v in good.items() if k != field})
 
 
 class SnapshotTest(unittest.TestCase):
