@@ -1,4 +1,4 @@
-from .gate import review
+from .gate import is_number, review
 from .roles import ANALYSTS, CHAIR, FORMAT, MANDATE, RISK, SINGLE, brief
 
 ACTIONS = {"增持", "维持", "减持", "暂缓"}
@@ -7,8 +7,8 @@ ACTIONS = {"增持", "维持", "减持", "暂缓"}
 def check(o):
     if o["action"] not in ACTIONS:
         raise ValueError("动作不在授权范围")
-    if isinstance(o["weight"], bool) or not isinstance(o["weight"], (int, float)):
-        raise ValueError("权重不是数字")
+    if not is_number(o["weight"]):
+        raise ValueError("权重不是有效数字")
     for c in o["claims"]:
         c["evidence"], c["value"], c["point"]
     for i in o["issues"]:

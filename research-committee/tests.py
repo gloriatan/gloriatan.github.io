@@ -1,8 +1,14 @@
 import json
+import tempfile
+import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from committee.decide import sign
 from committee.gate import limit, material_problems, review
+from committee.llm import Client
+from committee.snapshot import window
 from evals.cases import EXPECTED, build
 
 SNAP = json.loads((Path(__file__).parent / "data/snapshot.json").read_text())
@@ -12,7 +18,12 @@ def case(fault="正常"):
     return build(SNAP, "AAVE", fault)
 
 
-def answer(action="维持", weight=1, claims=()):
+def cite(c, *ids):
+    return [dict(evidence=e["id"], value=e["value"], point="") for e in c["evidence"] if e["id"] in ids]
+
+
+def answer(action="维持", weight=1, claims=None):
+    claims = cite(case(), "P2", "F5") if claims is None else claims
     return dict(action=action, weight=weight, claims=list(claims), issues=[], reason="")
 
 
@@ -36,14 +47,45 @@ class GateTest(unittest.TestCase):
         self.assertEqual(limit(c["evidence"]), 2.0)
 
     def test_changed_number_is_blocked(self):
-        r = review(case(), answer("增持", 2, [dict(evidence="F3", value=1, point="")]))
+        r = review(case(), answer("增持", 2, cite(case(), "P2") + [dict(evidence="F3", value=1, point="")]))
         self.assertEqual((r["action"], r["blocks"]), ("暂缓", [["F3", "引用数值与原表不符"]]))
 
     def test_unknown_evidence_is_blocked(self):
-        self.assertEqual(review(case(), answer("增持", 2, [dict(evidence="Z9", value=1, point="")]))["action"], "暂缓")
+        self.assertEqual(review(case(), answer("增持", 2, cite(case(), "P2") + [dict(evidence="Z9", value=1, point="")]))["action"], "暂缓")
 
     def test_risk_veto_cannot_be_ignored(self):
         self.assertEqual(review(case(), answer("增持", 2), answer("暂缓"))["action"], "暂缓")
+        r = review(case(), answer("增持", 5), answer("维持", 1))
+        self.assertEqual((r["action"], r["weight"]), ("维持", 1))
+        r = review(case(), answer("增持", 5), answer("减持", 0))
+        self.assertEqual((r["action"], r["weight"]), ("减持", 0))
+
+    def test_invalid_or_contradictory_weights_are_blocked(self):
+        for action, weight in (("增持", float("nan")), ("减持", -5), ("减持", 5), ("增持", 0), ("维持", 5), ("增持", 6)):
+            self.assertEqual(review(case(), answer(action, weight))["action"], "暂缓", (action, weight))
+
+    def test_answer_without_citations_is_blocked(self):
+        self.assertEqual(review(case(), answer("增持", 2, []))["action"], "暂缓")
+
+    def test_removed_future_or_invalid_material_is_blocked(self):
+        for change in ("删除", "未来", "无效", "冲突为零"):
+            c = case()
+            row = next(e for e in c["evidence"] if e["metric"] == "revenue_30d")
+            if change == "删除":
+                c["evidence"].remove(row)
+            elif change == "未来":
+                row["as_of"] = "2027-01-30"
+            elif change == "无效":
+                row["value"] = float("nan")
+            else:
+                c["evidence"].append(dict(row, id="F6", value=0))
+            self.assertEqual(review(c, answer("增持", 2))["action"], "暂缓", change)
+
+    def test_missing_volume_does_not_force_a_sale(self):
+        c = case()
+        next(e for e in c["evidence"] if e["metric"] == "volume_30d")["value"] = None
+        r = review(c, answer("维持", 1))
+        self.assertEqual((r["action"], r["weight"], r["forced_cut"]), ("暂缓", 1, None))
 
     def test_known_blind_spots(self):
         """门禁看不懂语义，这三类必须靠模型。写成测试，避免误以为门禁全覆盖。"""
@@ -53,6 +95,50 @@ class GateTest(unittest.TestCase):
     def test_every_planted_answer_points_to_real_evidence(self):
         for fault, (want, _) in EXPECTED.items():
             self.assertLessEqual(want, {e["id"] for e in case(fault)["evidence"]}, fault)
+
+
+class ApprovalTest(unittest.TestCase):
+    def test_approval_needs_a_name_and_a_reason(self):
+        with self.assertRaises(ValueError):
+            sign(review(case(), answer()), True, "", "同意")
+
+    def test_a_paused_decision_cannot_be_approved(self):
+        with self.assertRaises(ValueError):
+            sign(review(case("价格过期"), answer("增持", 2)), True, "审批人", "同意")
+
+    def test_only_the_forced_cut_can_be_approved_while_paused(self):
+        r = sign(review(case("成交太薄"), answer("暂缓", 1)), True, "审批人", "流动性不足")
+        self.assertEqual((r["action"], r["weight"], r["status"]), ("暂缓", 0.06, "只批准降到 0.06%，其余暂缓"))
+
+    def test_rejection_is_recorded(self):
+        self.assertEqual(sign(review(case(), answer()), False, "审批人", "收入来源不明")["status"], "已驳回")
+
+
+class SnapshotTest(unittest.TestCase):
+    def test_stopped_source_is_not_filled_with_old_days(self):
+        s = {f"2026-01-{d:02d}": 1 for d in range(1, 31)}
+        self.assertEqual(window(s, "2026-01-30", 30), 30)
+        self.assertIsNone(window(s, "2026-01-30", 30, 30))
+
+
+class ClientTest(unittest.TestCase):
+    def test_same_question_is_asked_once_under_concurrency(self):
+        with tempfile.TemporaryDirectory() as d:
+            c, asked = Client(Path(d) / "r.jsonl", live=True), []
+
+            def slow(*_):
+                asked.append(1)
+                time.sleep(0.05)
+                return dict(output={"n": len(asked)})
+
+            c._call = slow
+            with ThreadPoolExecutor(8) as pool:
+                got = list(pool.map(lambda _: c.ask("x", "s", "p", None)["output"]["n"], range(8)))
+            self.assertEqual((len(asked), set(got)), (1, {1}))
+
+    def test_replay_never_invents_an_answer(self):
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(KeyError):
+            Client(Path(d) / "r.jsonl").ask("x", "s", "p", None)
 
 
 if __name__ == "__main__":

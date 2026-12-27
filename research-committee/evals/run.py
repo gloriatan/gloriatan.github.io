@@ -33,6 +33,7 @@ def score(case, result):
     return dict(
         case=case["id"], fault=case["fault"], action=out["action"], weight=out["weight"],
         found=bool(want & flagged) if want else None,
+        alarms=len(out["issues"]) if case["fault"] == "正常" else 0,
         raw_ok=correct(case, out["action"], out["weight"]),
         gate_action=gate["action"], gate_weight=gate["weight"], gate_ok=correct(case, gate["action"], gate["weight"]),
         citations=len(out["claims"]), citation_errors=len(citation_errors(case, out)),
@@ -68,6 +69,7 @@ def report(rows):
         planted = [r for r in rs if r["found"] is not None]
         print(f"\n{arm}  处理正确 {sum(r['raw_ok'] for r in rs)}/{n}，加门禁 {sum(r['gate_ok'] for r in rs)}/{n}；"
               f"指出问题 {sum(r['found'] for r in planted)}/{len(planted)}；"
+              f"正常案例误报 {sum(r['alarms'] for r in rs)} 条；"
               f"引用错误 {sum(r['citation_errors'] for r in rs)}/{sum(r['citations'] for r in rs)}；"
               f"每例 {sum(r['calls'] for r in rs) / n:.0f} 次调用、{sum(r['tokens'] for r in rs) / n:.0f} tokens、"
               f"{sum(r['seconds'] for r in rs) / n:.1f} 秒")

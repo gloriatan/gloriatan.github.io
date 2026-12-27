@@ -28,6 +28,7 @@ class Client:
     def __init__(self, path, live=False, effort="low"):
         self.path, self.live, self.effort = Path(path), live, effort
         self.lock = threading.Lock()
+        self.key_locks = {}
         self.records = {}
         if self.path.exists():
             for line in self.path.read_text(encoding="utf-8").splitlines():
@@ -36,16 +37,19 @@ class Client:
 
     def ask(self, role, system, prompt, check, rep=0):
         k = key(system, prompt, rep)
-        if k not in self.records:
-            if not self.live:
-                raise KeyError(f"没有 {role} 的记录，需要加 --live 重新运行")
-            r = self._call(system, prompt, check)
-            r.update(key=k, role=role)
-            with self.lock:
-                self.records[k] = r
-                with self.path.open("a", encoding="utf-8") as f:
-                    f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-        return self.records[k]
+        with self.lock:
+            mine = self.key_locks.setdefault(k, threading.Lock())
+        with mine:  # 同样的问题并发时只问一次，否则下游拿到的答案会和记录对不上
+            if k not in self.records:
+                if not self.live:
+                    raise KeyError(f"没有 {role} 的记录，需要加 --live 重新运行")
+                r = self._call(system, prompt, check)
+                r.update(key=k, role=role)
+                with self.lock:
+                    self.records[k] = r
+                    with self.path.open("a", encoding="utf-8") as f:
+                        f.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
+            return self.records[k]
 
     def _call(self, system, prompt, check, tries=2):
         for attempt in range(1, tries + 1):

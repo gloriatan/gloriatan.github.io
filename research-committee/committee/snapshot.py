@@ -4,7 +4,7 @@ import math
 import statistics
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -30,7 +30,19 @@ def closes(symbol, as_of):
 
 
 def series(points, as_of):
-    return [v for t, v in points if day(int(t)) <= as_of]
+    """日期 -> 数值。按日期取数，来源停更时不会拿旧数据顶替。"""
+    return {day(int(t)): v for t, v in points if day(int(t)) <= as_of}
+
+
+def window(s, end, days, skip=0):
+    """截至 end 往前数第 skip 天起的 days 天合计；缺天太多就返回 None。"""
+    last = date.fromisoformat(end) - timedelta(days=skip)
+    got = [s[d] for i in range(days) if (d := (last - timedelta(days=i)).isoformat()) in s]
+    return sum(got) if len(got) >= days * 0.9 else None
+
+
+def rounded(v):
+    return None if v is None else round(v)
 
 
 def pct(new, old):
@@ -50,7 +62,10 @@ def evidence(symbol, slug, btc, as_of):
     proto = get(f"https://api.llama.fi/protocol/{slug}")
     tvl = series([(x["date"], x["totalLiquidityUSD"]) for x in proto["tvl"]], as_of)
     rev = series(get(f"https://api.llama.fi/summary/fees/{slug}?dataType=dailyRevenue")["totalDataChart"], as_of)
-    last, prev = sum(rev[-30:]), sum(rev[-60:-30])
+    rev_end, tvl_end = max(rev), max(tvl)
+    last, prev = window(rev, rev_end, 30), window(rev, rev_end, 30, 30)
+    tvl_old = tvl.get((date.fromisoformat(tvl_end) - timedelta(days=90)).isoformat())
+    ends = {"P": px[-1][0], "R": px[-1][0], "F1": tvl_end, "F2": tvl_end, "F3": rev_end, "F4": rev_end, "F5": as_of}
     mcap = proto.get("mcap")
     rows = [
         ("P1", "price", "价格", p[-1], "USD", "Binance"),
@@ -61,13 +76,13 @@ def evidence(symbol, slug, btc, as_of):
         ("R2", "drawdown_180d", "180 日最大回撤", round(drawdown * 100, 1), "%", "Binance"),
         ("R3", "volume_30d", "30 日日均成交额", round(statistics.mean(r[2] for r in px[-30:])), "USD", "Binance"),
         ("R4", "corr_btc_90d", "90 日与 BTC 相关性", round(statistics.correlation(ret[-90:], bret[-90:]), 2), "", "Binance"),
-        ("F1", "tvl", "锁仓量", round(tvl[-1]), "USD", "DefiLlama"),
-        ("F2", "tvl_90d_ago", "90 日前锁仓量", round(tvl[-91]), "USD", "DefiLlama"),
-        ("F3", "revenue_30d", "近 30 日协议收入", round(last), "USD", "DefiLlama"),
-        ("F4", "revenue_prev_30d", "前一个 30 日协议收入", round(prev), "USD", "DefiLlama"),
+        ("F1", "tvl", "锁仓量", round(tvl[tvl_end]), "USD", "DefiLlama"),
+        ("F2", "tvl_90d_ago", "90 日前锁仓量", round(tvl_old) if tvl_old else None, "USD", "DefiLlama"),
+        ("F3", "revenue_30d", "近 30 日协议收入", rounded(last), "USD", "DefiLlama"),
+        ("F4", "revenue_prev_30d", "前一个 30 日协议收入", rounded(prev), "USD", "DefiLlama"),
         ("F5", "mcap", "流通市值", round(mcap) if mcap else None, "USD", "DefiLlama"),
     ]
-    return [dict(id=i, metric=m, name=n, value=v, unit=u, source=s, as_of=as_of) for i, m, n, v, u, s in rows]
+    return [dict(id=i, metric=m, name=n, value=v, unit=u, source=s, as_of=ends.get(i) or ends[i[0]]) for i, m, n, v, u, s in rows]
 
 
 if __name__ == "__main__":
