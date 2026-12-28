@@ -961,23 +961,23 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <div class="ch">
 <p class="ch-t cn">代表项目 04 · 业务数据工程 + 科研数据分析</p>
 <h2>数据工程与分析合集</h2>
-<p class="ch-l">四个子项目覆盖数据链路的不同环节，其中两个是小组项目，分工见各自说明：业务场景里的多源采集和增量更新，可重跑、可验证的 ETL 管道，多源数据的统计建模，以及消息驱动的后端服务。共同点是不信任数据本身，每一步都要能被验证。</p>
+<p class="ch-l">四个子项目覆盖数据链路的不同环节：业务场景里的多源采集和增量更新，可重跑、可验证的 ETL 管道，多源数据的统计建模，以及消息驱动的后端服务。共同点是不信任数据本身，每一步都要能被验证。</p>
 </div>
 <div class="dh-tabs" role="tablist">
 <button class="on" data-tab="opps" type="button">高校商机情报流水线<small>实习项目 · 业务数据工程</small></button>
-<button data-tab="etl" type="button">EV 充电桩数据集成<small>小组课程项目</small></button>
+<button data-tab="etl" type="button">EV 充电桩数据集成<small>学校项目</small></button>
 <button data-tab="stat" type="button">县级早逝率研究<small>独立分析</small></button>
-<button data-tab="svc" type="button">消息驱动的商城后端<small>团队课程项目</small></button>
+<button data-tab="svc" type="button">消息驱动的商城后端<small>学校项目</small></button>
 </div>
 <div class="dh-pane" data-pane="opps"><p>高校商机情报流水线：多源采集、增量更新和线索筛选。将公告和附件里的证据与待确认事项分开，供人工复核。</p><p>同一主题可能出现在多份公告里，宣传稿又容易和采购信息混在一起。流水线增量采集公告和附件，提取可核对的事实，按主题去重并更新状态。无法确认的字段留空，候选进入人工核对清单。行动看板用于跟进，周报汇总变化。线索不等于成交。</p></div>
-<div class="dh-pane" data-pane="etl" hidden=""><p>官方数据只有位置和基础字段，缺插头类型、功率、价格等使用信息。 清洗 1,958 条记录，按 SA4 区域做空间匹配，再用两个外部数据源增补直流快充信息。 抓取 → 清洗 → 空间匹配 → 增补 → DuckDB 入库；数据源地址运行时发现，阶段之间用 schema 契约校验。</p><p>这是小组成果。我主要协调模拟数据生成、端到端测试和结果核验，详见<a href="more/ev-charging/index.html">事件回放案例</a>。</p></div>
+<div class="dh-pane" data-pane="etl" hidden=""><p>官方数据只有位置和基础字段，缺插头类型、功率、价格等使用信息。 清洗 1,958 条记录，按 SA4 区域做空间匹配，再用两个外部数据源增补直流快充信息。 抓取 → 清洗 → 空间匹配 → 增补 → DuckDB 入库；数据源地址运行时发现，阶段之间用 schema 契约校验。</p><p>在此基础上接入动态数据：模拟电价、充电会话和电表读数 → MQTT 按序发布 → 先入库再确认 → 实时地图。架构和一次丢数排查见<a href="more/ev-charging/index.html">事件回放案例</a>。</p></div>
 <div class="dh-pane" data-pane="stat" hidden=""><p>近年预期寿命下降和药物过量、酒精相关疾病、经济困境有关。 药物过量死亡是否承担一部分关联，城乡差异是否放大这种关联。 按县代码整合健康排名、教育、失业和城乡分类数据；按理论给变量分配预测、控制、中介、调节角色。</p></div>
 <div class="dh-pane" data-pane="svc" hidden="">
 <div class="star">
 <div class="star-i"><div class="star-k">S</div><div class="star-t">实体商品网店</div><div class="star-d">下单要跨仓库锁库存、走银行扣款、交给物流，并在每个环节通知用户。</div></div>
 <div class="star-i"><div class="star-k">T</div><div class="star-t">分布式下的一致性</div><div class="star-d">服务之间有同步调用也有消息，任何一环失败都不能丢单、重复扣款或乱序。</div></div>
 <div class="star-i"><div class="star-k">A</div><div class="star-t">outbox / inbox + 契约测试</div><div class="star-d">我实现平台层的 outbox、inbox、关联 ID 和集成日志，以及 Bank 转账退款、DeliveryCo 配送阶段和死信重投接口。</div></div>
-<div class="star-i"><div class="star-k">R</div><div class="star-t">团队课程项目</div><div class="star-d">两次故障联调中，支付结果未知时银行流水只有一笔；消息代理停 15 秒后，三条配送状态按序补达。仅验证指定场景，详见<a href="more/order-reliability/index.html">故障恢复案例</a>。</div></div>
+<div class="star-i"><div class="star-k">R</div><div class="star-t">故障联调结果</div><div class="star-d">两次故障联调中，支付结果未知时银行流水只有一笔；消息代理停 15 秒后，三条配送状态按序补达。仅验证指定场景，详见<a href="more/order-reliability/index.html">故障恢复案例</a>。</div></div>
 </div>
 <div class="as"><h4>迭代 · 几个并发和顺序问题</h4><p>outbox 一开始全局保序，一条消息卡住会拖住所有订单，改成按订单保序；inbox 改成只插入，靠唯一约束保证两个消费者不会同时处理同一条消息；非文本消息进死信后会堵住队列，改成可以重投；服务在接受请求前先写好种子数据，避免启动时的竞态。</p></div>
 </div>
@@ -1366,8 +1366,8 @@ a:not([class]){color:var(--ink,#18394b);text-decoration:underline;text-underline
 <div class="card"><h4>赛事上线前的数据与代码审查</h4><p>围绕脑电模型赛事，核对数据接入、训练和提交评测过程。</p></div>
 </div></div>
 <div class="sub"><h3>软件与数据工程</h3><div class="g2 mt20">
-<div class="card"><h4><a href="more/ev-charging/index.html">充电设施数据集成与事件回放</a></h4><p>小组项目。逐条核对 38,514 条事件，查清最后 21 条为何缺失。</p></div>
-<div class="card"><h4><a href="more/order-reliability/index.html">分布式商城的故障恢复</a></h4><p>小组项目。支付结果未知时不重复扣款，消息中断后恢复配送进度。</p></div>
+<div class="card"><h4><a href="more/ev-charging/index.html">充电设施数据集成与事件回放</a></h4><p>学校项目。从模拟数据、消息发布到入库和实时地图，逐条核对 38,514 条事件。</p></div>
+<div class="card"><h4><a href="more/order-reliability/index.html">分布式商城的故障恢复</a></h4><p>学校项目。六个服务协作完成订单，支付结果未知时不重复扣款，消息中断后恢复配送进度。</p></div>
 <div class="card"><h4><a href="more/island/index.html">一屿 · Swift 活动排序原型</a></h4><p>按季节和心情排序活动，附代码与测试。</p></div>
 <div class="card"><h4>能源时序数据管道</h4><p>参与时序数据处理管线设计，使用 Python 和 SQL 清洗、聚合多源数据。</p></div>
 </div></div>
